@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filtrado de currículums: cómo funciona y cómo pasarlo | JobButler</title>
+<meta name="description" content="Así funciona el filtrado de currículums etapa por etapa: parsing, palabras clave, preguntas de descarte y ranking — y qué controlas tú en cada una.">
+<link rel="canonical" href="https://jobbutler.com.mx/blog/filtrado-de-curriculums">
+<meta property="og:title" content="Filtrado de currículums: cómo funciona y cómo pasarlo">
+<meta property="og:description" content="Las 5 etapas por las que pasa tu CV antes de que un humano lo lea — y qué controlas en cada una.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jobbutler.com.mx/blog/filtrado-de-curriculums">
+<meta property="og:site_name" content="JobButler">
+<meta property="og:locale" content="es_MX">
+<meta property="og:image" content="https://jobbutler.com.mx/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316233B'/%3E%3Cpath d='M14 22 L28 30 L28 34 L14 42 Z M50 22 L36 30 L36 34 L50 42 Z' fill='%23C9A45C'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23C9A45C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article",
+"headline":"Filtrado de currículums: cómo funciona y cómo pasarlo",
+"author":{"@type":"Organization","name":"JobButler"},
+"publisher":{"@type":"Organization","name":"JobButler","logo":{"@type":"ImageObject","url":"https://jobbutler.com.mx/og-image.png"}},
+"datePublished":"2026-07-25","dateModified":"2026-07-25",
+"mainEntityOfPage":"https://jobbutler.com.mx/blog/filtrado-de-curriculums",
+"inLanguage":"es-MX"}
+</script>
+<!-- ============ Analytics JobButler ============ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FFX7Y2XMXC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FFX7Y2XMXC');
+</script>
+<!-- Meta Pixel -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1010331998433627');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1010331998433627&ev=PageView&noscript=1"/></noscript>
+<!-- Eventos del embudo -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (window.gtag) gtag('event', 'begin_checkout', {
+          currency: 'MXN', value: 799,
+          items: [{ item_name: 'Membresia JobButler' }]
+        });
+        if (window.fbq) fbq('track', 'InitiateCheckout', { currency: 'MXN', value: 799 });
+      });
+    });
+    document.querySelectorAll('a[href*="/checklist"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (window.gtag) gtag('event', 'generate_lead', { item_name: 'Checklist ATS' });
+        if (window.fbq) fbq('track', 'Lead', { content_name: 'Checklist ATS' });
+      });
+    });
+  });
+</script>
+<!-- ============ /Analytics JobButler ============ -->
+</head>
+<body>
+<nav class="blognav"><div class="wrap"><a class="brand" href="/">JobButler</a><a href="/blog/">← Blog</a></div></nav>
+<article class="wrap">
+  <h1>Filtrado de currículums: cómo funciona y cómo pasarlo</h1>
+  <p class="meta">Búsqueda de empleo · 25 de julio de 2026</p>
+
+  <p>Entre que das clic en "aplicar" y un reclutador lee tu CV, tu documento pasa por un embudo de filtrado que la mayoría de los candidatos nunca ve. En una vacante con cientos de postulaciones, ese filtrado de currículums decide quiénes llegan a ojos humanos — y elimina a la mayoría sin que nadie los haya evaluado de verdad.</p>
+
+  <p>Ya te contamos <a href="/blog/como-optimizar-cv-ats">cómo optimizar tu CV para los filtros ATS</a> (el documento). Hoy vemos el otro lado del mostrador: <strong>el proceso</strong>. Qué pasa con tu CV en cada etapa del filtrado, quién o qué lo evalúa, y qué controlas tú en cada punto.</p>
+
+  <h2>Etapa 1: el parsing — tu CV se convierte en datos</h2>
+  <p>Lo primero que hace el sistema al recibir tu CV es "parsearlo": extraer el texto y acomodarlo en campos — nombre, contacto, puestos, fechas, habilidades, educación. Aquí no te evalúa nadie; solo te <em>leen</em>. Pero es la etapa donde más candidatos pierden sin saberlo: si tu CV tiene dos columnas, tablas, texto en imágenes o un PDF escaneado, el sistema extrae datos rotos o incompletos, y todas las etapas siguientes trabajan sobre esa versión rota.</p>
+  <p><strong>Qué controlas:</strong> todo. Una sola columna, encabezados estándar, PDF de texto (verifica que puedas seleccionar y copiar el texto). Es la corrección más barata de todo el proceso.</p>
+
+  <h2>Etapa 2: preguntas de descarte — los "knockouts"</h2>
+  <p>Muchas postulaciones incluyen preguntas cerradas: ¿tienes disponibilidad para reubicarte?, ¿cuentas con visa vigente?, ¿años de experiencia con X? Se llaman preguntas de descarte porque funcionan exactamente así: una respuesta fuera del criterio y el sistema marca tu candidatura como descartada, sin importar lo que diga tu CV.</p>
+  <p><strong>Qué controlas:</strong> responde con precisión y sin adornos. Si una pregunta de descarte te elimina honestamente, esa vacante no era para ti — mejor invertir tu tiempo en las que sí. Lo que no debes hacer es responder con descuido una pregunta que sí cumples.</p>
+
+  <h2>Etapa 3: coincidencia de palabras clave</h2>
+  <p>El sistema (o un reclutador usando el buscador del sistema) compara tu CV contra los términos de la vacante: el nombre del puesto, las herramientas, las certificaciones. Busca coincidencias textuales, no conceptuales — "coordinación de iniciativas" no cuenta como "gestión de proyectos" aunque para ti sea lo mismo.</p>
+  <p><strong>Qué controlas:</strong> usa los términos exactos de la vacante siempre que reflejen experiencia real. Por eso un CV genérico pierde contra un CV ajustado por vacante: cada anuncio usa su propio vocabulario, y el filtrado premia al que habla ese idioma.</p>
+
+  <h2>Etapa 4: el ranking — tu lugar en la fila</h2>
+  <p>Con los datos parseados y las coincidencias contadas, muchos sistemas ordenan a los candidatos: los que más se parecen a la vacante, arriba. El reclutador no revisa doscientos CVs — revisa los primeros veinte o treinta de esa lista y con frecuencia ahí se queda.</p>
+  <p><strong>Qué controlas:</strong> además de las keywords, el momento. Aplicar en los primeros días de publicada la vacante te pone en la primera tanda que el reclutador revisa; aplicar en la semana tres, cuando el proceso ya avanzó, te deja fuera aunque tu CV sea bueno. (Y cuidado con las vacantes que llevan meses publicadas: <a href="/blog/vacantes-fantasma">pueden ser vacantes fantasma</a>.)</p>
+
+  <h2>Etapa 5: la revisión humana — segundos, no minutos</h2>
+  <p>Si llegaste aquí, un humano mira tu CV — brevemente. La primera pasada de un reclutador es un vistazo para confirmar lo que el sistema ya le dijo: puesto actual, empresa, años, logros visibles. Un CV limpio y con logros cuantificados sobrevive ese vistazo; uno denso y genérico, no.</p>
+  <p><strong>Qué controlas:</strong> los primeros renglones. Tu puesto actual con el nombre estándar, y bullets que empiecen con verbo y terminen en resultado. Y una vía para saltarte buena parte del embudo: <a href="/blog/conseguir-referido-vacante">llegar con un referido</a>, que suele poner tu CV en la fila corta.</p>
+
+  <div class="cta-box">
+    <h3>¿Tu CV sobrevive el filtrado?</h3>
+    <p>Analízalo gratis en 30 segundos: sube tu PDF y ve qué puntos del filtro pasa y cuáles no. Sin registro, tu CV no sale de tu navegador.</p>
+    <a class="cta-btn" href="/checklist">Analizar mi CV gratis</a>
+  </div>
+
+  <h2>El resumen honesto</h2>
+  <p>El filtrado de currículums no mide tu talento: mide qué tan legible, coincidente y oportuno es tu documento para un proceso que optimiza el tiempo del reclutador, no el tuyo. La buena noticia es que las cinco etapas se preparan: formato limpio para el parsing, respuestas precisas en los descartes, vocabulario de la vacante en las keywords, velocidad para el ranking y logros visibles para el vistazo humano.</p>
+  <p>La menos buena: hacer eso bien, vacante por vacante, toma horas cada semana. Es exactamente el trabajo que JobButler hace por ti cada lunes — vacantes rankeadas para tu perfil, CV ajustado por vacante y mensajes listos para enviar.</p>
+
+  <div class="cta-box">
+    <h3>Que el filtrado trabaje a tu favor</h3>
+    <p>Cada lunes: vacantes rankeadas, CV optimizado por vacante y mensajes redactados. $799 MXN/mes, cancela cuando quieras.</p>
+    <a class="cta-btn" href="https://buy.stripe.com/3cI00jcpn9BX68r1dqcwg00">Quiero mi primera lista</a>
+  </div>
+
+  <p>Sigue leyendo: <a href="/blog/como-optimizar-cv-ats">Cómo optimizar tu CV para los filtros ATS</a> ·
+     <a href="/blog/optimizar-linkedin">Optimiza tu LinkedIn para reclutadores</a> ·
+     <a href="/blog/verificar-vacante-real">Cómo saber si una vacante es real</a>.</p>
+</article>
+<footer class="blogfoot"><div class="wrap">JobButler · <a href="/">jobbutler.com.mx</a> · Tu mayordomo de búsqueda de empleo</div></footer>
+</body>
+</html>
