@@ -44,12 +44,12 @@
       if (window.gtag) gtag('event', 'purchase', {
         transaction_id: sessionId,
         currency: 'MXN',
-        value: 799,
-        items: [{ item_name: 'Membresia JobButler', price: 799, quantity: 1 }]
+        value: 249,
+        items: [{ item_name: 'Membresia JobButler', price: 249, quantity: 1 }]
       });
       // eventID = session_id → deduplica con la API de Conversiones (fase futura)
       if (window.fbq) fbq('track', 'Purchase',
-        { currency: 'MXN', value: 799 },
+        { currency: 'MXN', value: 249 },
         { eventID: sessionId });
     }
     // Higiene: una vez usado, quitar session_id de la URL para que no quede en el

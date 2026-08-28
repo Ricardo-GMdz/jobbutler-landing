@@ -46,10 +46,10 @@
     document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function (el) {
       el.addEventListener('click', function () {
         if (window.gtag) gtag('event', 'begin_checkout', {
-          currency: 'MXN', value: 799,
+          currency: 'MXN', value: 249,
           items: [{ item_name: 'Membresia JobButler' }]
         });
-        if (window.fbq) fbq('track', 'InitiateCheckout', { currency: 'MXN', value: 799 });
+        if (window.fbq) fbq('track', 'InitiateCheckout', { currency: 'MXN', value: 249 });
       });
     });
     document.querySelectorAll('a[href*="/checklist"]').forEach(function (el) {
