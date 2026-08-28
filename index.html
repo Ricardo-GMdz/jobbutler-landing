@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,152 +21,389 @@
 <meta name="twitter:image" content="https://jobbutler.com.mx/og-image.png">
 <link rel="canonical" href="https://jobbutler.com.mx/">
 <meta name="theme-color" content="#16233B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316233B'/%3E%3Cpath d='M14 22 L28 30 L28 34 L14 42 Z M50 22 L36 30 L36 34 L50 42 Z' fill='%23C9A45C'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23C9A45C'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316233B'/%3E%3Cg fill='%23C9A45C' transform='translate(12,20)'%3E%3Cpath d='M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z'/%3E%3Cpath d='M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z'/%3E%3Crect x='16' y='8' width='8' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- Precarga del LCP (imagen del hero). imagesrcset elige la misma variante que el <picture>: sin descarga doble. -->
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+      imagesrcset="hero-640.avif 640w, hero-960.avif 960w, hero-1280.avif 1280w, hero-1600.avif 1600w"
+      imagesizes="100vw">
+
+<script>document.documentElement.className += " js";</script>
+
 <style>
+  /* ============================================================
+     JobButler — sistema de diseño 2026
+     ============================================================ */
   :root{
+    /* Marca */
     --tinta:#16233B;
     --medianoche:#0F1829;
     --marfil:#F7F3EA;
+    --lino:#EEEBE3;
     --oro:#C9A45C;
     --oro-palido:#E3CD9A;
+    --oro-tinta:#8A6A28;      /* oro legible sobre fondo claro (AA 4.5:1) */
     --niebla:#B9C2D4;
     --tinta-texto:#1C2A44;
+    --gris:#626A79;           /* texto secundario sobre claro (AA 4.9:1) */
+    --gris-claro:#8B94A6;     /* texto secundario sobre oscuro (AA 5.7:1) */
+    /* Bordes y velos */
+    --borde-claro:rgba(22,35,59,.14);
+    --borde-oscuro:rgba(247,243,234,.16);
+    --borde-btn:rgba(247,243,234,.45);
+    --borde-oro:rgba(201,164,92,.5);
+    /* Halos del indicador de foco dual (WCAG 1.4.11) */
+    --halo-claro:rgba(247,243,234,.95);
+    --halo-oscuro:rgba(15,24,41,.92);
+    --grad-marca:linear-gradient(160deg,#16233B 0%,#0F1829 100%);
+    /* Tipografía */
+    --serif:"Marcellus",Georgia,"Times New Roman",serif;
+    --sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
+
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
-    background:var(--tinta);
-    color:var(--niebla);
-    font-family:"Alegreya Sans",system-ui,sans-serif;
-    font-size:17px;line-height:1.6;
+    background:var(--marfil);
+    color:var(--tinta-texto);
+    font-family:var(--sans);
+    font-size:1.0625rem;line-height:1.5;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,.display{font-family:"Marcellus",serif;font-weight:400;color:#fff;text-wrap:balance}
-  a{color:var(--oro-palido)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  img,video{max-width:100%}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+  ul{list-style:none}
+  a{color:var(--tinta-texto)}
+  /* Indicador de foco dual: trazo + halo de contraste opuesto.
+     Fondo claro  -> trazo --tinta-texto (12.95:1 sobre marfil, 12.04:1 sobre lino) + halo marfil.
+     Fondo oscuro -> trazo --oro (6.69:1 sobre tinta) + halo medianoche, que aísla el trazo
+     de la foto del hero/cierre sin depender del pixel que quede debajo. */
+  a:focus-visible,button:focus-visible,summary:focus-visible,
+  video:focus-visible,[tabindex]:focus-visible{
+    outline:2px solid var(--tinta-texto);outline-offset:3px;
+    box-shadow:0 0 0 8px var(--halo-claro);
+  }
+  .site-header :focus-visible,.site-footer :focus-visible,.hero :focus-visible,
+  .sec--navy :focus-visible,.cierre :focus-visible{
+    outline-color:var(--oro);
+    box-shadow:0 0 0 8px var(--halo-oscuro);
+  }
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
-  /* ---- Nav ---- */
-  nav{padding:22px 0}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-  .brand span{font-family:"Marcellus",serif;font-size:1.35rem;color:var(--oro);letter-spacing:.02em}
-  .nav-actions{display:flex;align-items:center;gap:12px}
-  .nav-cta{font-size:.95rem;text-decoration:none;color:var(--oro-palido);border:1px solid rgba(201,164,92,.45);padding:10px 20px;border-radius:999px;transition:background .2s,color .2s;touch-action:manipulation}
-  .nav-cta:hover{background:var(--oro);color:var(--tinta)}
+  /* ---------- Reveal al scroll (solo con JS) ---------- */
+  .js [data-rv]{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+  .js [data-rv].rv-on{opacity:1;transform:none}
 
-  /* ---- Hero ---- */
-  header.hero{padding-block:64px 88px}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  /* ---------- Eyebrow ---------- */
   .eyebrow{
-    display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--oro);margin-bottom:20px;
+    display:flex;align-items:center;gap:12px;
+    font-size:.78125rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gris);margin-bottom:0;
   }
-  .eyebrow::after{content:"";display:inline-block;width:44px;height:1px;background:var(--oro);margin-left:14px;vertical-align:middle;opacity:.6}
-  h1{font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.12;margin-bottom:20px}
-  h1 em{font-style:normal;color:var(--oro)}
-  .hero p.lead{font-size:1.15rem;max-width:32em;margin-bottom:32px}
-  .cta{
-    display:inline-block;background:var(--oro);color:var(--tinta);text-decoration:none;
-    touch-action:manipulation;
-    font-weight:700;font-size:1.05rem;padding:15px 34px;border-radius:999px;
-    transition:transform .15s ease,box-shadow .15s ease;
-  }
-  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,164,92,.28)}
-  .cta:focus-visible,a:focus-visible{outline:2px solid var(--oro-palido);outline-offset:3px}
-  .cta-note{display:block;margin-top:14px;font-size:.92rem;color:var(--niebla);opacity:.85}
+  .eyebrow::before{content:"";flex:none;width:26px;height:1px;background:currentColor}
+  .eyebrow--centro{justify-content:center}
+  /* El ritmo lo da el gap del contenedor (hero-copy y cierre-inner: 24px, como el diseño).
+     En los bloques sin gap propio se repone el valor exacto del diseño. */
+  .bloque-centro .eyebrow{margin-bottom:20px}
+  .bloque-centro--amplio .eyebrow{margin-bottom:24px}
+  .duo .eyebrow{margin-bottom:22px}
+  .sec--navy .eyebrow{color:var(--oro)}
+  /* Sobre fotografia el oro no alcanza AA (4.18:1 hero / 4.32:1 cierre en el peor pixel
+     medido). El oro palido sube a 6.28:1 y 6.50:1 sin tocar el velo, que ya esta en los
+     valores del diseno. Sobre .sec--navy (color solido) el oro se conserva intacto. */
+  .cierre .eyebrow,.hero .eyebrow{color:var(--oro-palido)}
 
-  /* ---- La charola del lunes (signature) ---- */
-  .charola{position:relative}
+  /* ---------- Botones ---------- */
+  .btn{
+    display:inline-block;text-decoration:none;border-radius:999px;
+    font-size:1rem;touch-action:manipulation;transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn--oro{background:var(--oro);color:var(--tinta);font-weight:700;padding:15px 30px}
+  .btn--oro:hover{background:var(--oro-palido);color:var(--tinta)}
+  .btn--fantasma{border:1px solid var(--borde-btn);color:var(--marfil);font-weight:500;padding:14px 28px}
+  .btn--fantasma:hover{border-color:var(--oro);color:var(--oro-palido)}
+  .btn--nav{background:var(--oro);color:var(--tinta);font-weight:700;font-size:.9375rem;padding:10px 24px}
+  .btn--nav:hover{background:var(--oro-palido);color:var(--tinta)}
+
+  /* ---------- Enlaces sutiles ---------- */
+  .link-sutil{
+    color:var(--tinta-texto);text-decoration:underline;
+    text-decoration-color:var(--oro-tinta);text-underline-offset:3px;
+  }
+  .link-sutil:hover{color:var(--gris)}
+
+  /* ---------- Header sticky ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;background:var(--tinta);
+    border-bottom:1px solid var(--borde-oscuro);
+  }
+  .nav{
+    max-width:1200px;margin:0 auto;padding:0 24px;height:64px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--marfil)}
+  .brand span{font-family:var(--serif);font-size:1.25rem;letter-spacing:.02em;color:var(--marfil)}
+  .brand svg{flex:none;color:var(--oro)}
+  .nav-right{display:flex;align-items:center;gap:28px}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a{
+    color:var(--niebla);text-decoration:none;font-size:.9375rem;font-weight:500;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{color:var(--marfil)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;isolation:isolate;background:var(--tinta);
+    display:flex;flex-direction:column;
+  }
+  .hero-media{
+    position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--tinta);
+  }
+  .hero-media img{display:block;width:100%;height:100%;object-fit:cover}
+  .hero-scrim{
+    position:absolute;inset:0;z-index:-1;
+    /* Opacidades del diseño (.85 / .55 / 0). Las paradas se extienden hacia la derecha
+       hasta cubrir la columna de texto, cuyo borde derecho vale max(624px, 50% + 24px).
+       Medido sobre hero-1280.jpg + 24 fotogramas de hero-loop.mp4, con object-fit:cover
+       en 18 anchos x 6 alturas: el peor pixel compuesto de toda el área de .hero-copy
+       queda en 5.47:1 para --niebla y 9.16:1 para --marfil (antes 1.0:1). */
+    background:linear-gradient(90deg,rgba(22,35,59,.85) 0,rgba(22,35,59,.85) 76%,rgba(22,35,59,.55) 88%,rgba(22,35,59,0) 100%);
+    background:linear-gradient(90deg,
+      rgba(22,35,59,.85) 0,
+      rgba(22,35,59,.85) max(660px,calc(50% + 60px)),
+      rgba(22,35,59,.55) max(780px,calc(50% + 180px)),
+      rgba(22,35,59,0)   max(980px,calc(50% + 380px)));
+  }
+  .hero-inner{
+    width:100%;max-width:1200px;margin:0 auto;padding:0 24px;
+    height:100vh;max-height:760px;min-height:580px;
+    display:flex;align-items:center;
+  }
+  .hero-copy{display:flex;flex-direction:column;gap:24px;max-width:600px}
+  .hero h1{
+    font-size:clamp(2.625rem,4.8vw,4rem);line-height:1.02;color:var(--marfil);margin:0;
+  }
+  .hero h1 .oro{color:var(--oro)}
+  .hero .lead{font-size:1.1875rem;line-height:1.5;color:var(--marfil);max-width:520px}
+  .hero-acciones{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-nota{font-size:.875rem;line-height:1.5;color:var(--niebla);max-width:520px}
+  /* Control de pausa del video de fondo (WCAG 2.2.2). Se inyecta junto al video,
+     nunca se oculta mientras el video existe y mide 44x44 px. */
+  .hero-video-btn{
+    position:absolute;right:20px;bottom:20px;z-index:3;
+    width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid rgba(247,243,234,.65);border-radius:999px;
+    background:rgba(15,24,41,.82);color:var(--marfil);
+    cursor:pointer;box-shadow:0 2px 12px rgba(15,24,41,.45);
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .hero-video-btn:hover{background:rgba(15,24,41,.95);border-color:var(--oro)}
+  .hero-video-btn svg{display:block;fill:currentColor;pointer-events:none}
+
+  /* ---------- Bloques de sección ---------- */
+  .sec{padding:clamp(72px,9vw,112px) 0}
+  .sec--marfil{background:var(--marfil)}
+  .sec--lino{background:var(--lino)}
+  .sec--navy{background:var(--grad-marca);color:var(--niebla)}
+  .sec--navy h2,.sec--navy h3{color:var(--marfil)}
+  .bloque-centro{max-width:640px;margin:0 auto;text-align:center}
+  .bloque-centro .eyebrow{justify-content:center}
+  h2{font-size:clamp(2rem,3.6vw,2.75rem);line-height:1.08;color:var(--tinta-texto)}
+  .sub{font-size:1.125rem;line-height:1.5;color:var(--gris);margin-top:20px}
+
+  /* ---------- Problema ---------- */
+  .declaracion{
+    font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);line-height:1.35;
+    color:var(--tinta-texto);text-wrap:pretty;
+  }
+
+  /* ---------- Solución ---------- */
+  .duo{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+    gap:clamp(40px,5vw,72px);align-items:center;
+  }
+  .duo .sub{max-width:480px;margin-top:22px}
+  .beneficios{display:flex;flex-direction:column;gap:22px;margin-top:clamp(32px,4vw,40px)}
+  .beneficio{display:flex;gap:14px;align-items:flex-start;font-size:1.0625rem;line-height:1.5;color:var(--gris)}
+  .beneficio svg{flex:none;margin-top:7px;color:var(--oro-tinta)}
+  .beneficio strong{color:var(--tinta-texto);font-weight:700}
+
+  /* Tarjeta charola */
   .tray-card{
-    background:var(--marfil);color:var(--tinta-texto);border-radius:6px;
-    padding:28px 28px 22px;max-width:400px;margin-left:auto;
-    box-shadow:0 24px 60px rgba(0,0,0,.45);
-    border-top:4px solid var(--oro);
-    animation:servir .7s ease-out both;
+    background:var(--marfil);border:1px solid var(--borde-oro);border-radius:12px;
+    padding:clamp(24px,3vw,32px);max-width:520px;margin:0 auto;
   }
-  @keyframes servir{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion: reduce){
-    .tray-card{animation:none}
-    .cta{transition:none}
-    html{scroll-behavior:auto}
+  .tray-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding-bottom:18px;border-bottom:1px solid var(--borde-claro);
   }
-  .tray-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(28,42,68,.15);padding-bottom:12px;margin-bottom:14px}
-  .tray-head strong{font-family:"Marcellus",serif;font-size:1.02rem;letter-spacing:.04em}
-  .tray-head small{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#8a7a55}
-  .vacante{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed rgba(28,42,68,.14)}
+  .tray-head h3{font-size:1.25rem;color:var(--tinta-texto)}
+  .badge{
+    flex:none;font-size:.65625rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gris);border:1px solid var(--borde-claro);border-radius:999px;padding:4px 10px;
+  }
+  .vacantes{margin-top:0}
+  .vacante{
+    display:grid;grid-template-columns:48px 1fr;gap:4px 16px;
+    padding:18px 0;border-bottom:1px solid var(--borde-claro);
+  }
+  .vacante:last-child{border-bottom:0;padding-bottom:0}
   .fit{
-    flex:none;width:36px;height:36px;border-radius:50%;background:var(--tinta);color:var(--oro-palido);
-    font-family:"Marcellus",serif;font-size:1rem;display:flex;align-items:center;justify-content:center;
+    grid-row:span 2;font-family:var(--serif);font-size:2.125rem;line-height:1;
+    color:var(--oro-tinta);align-self:center;
   }
-  .vacante .rol{font-size:.98rem;font-weight:700;color:var(--tinta-texto);margin:0}
-  .vacante p{font-size:.85rem;color:#5d6a82}
-  .tray-foot{display:flex;gap:16px;padding-top:14px;font-size:.83rem;color:#5d6a82}
-  .tray-foot b{color:#8a7a55}
-
-  /* ---- Menú de servicio ---- */
-  section.menu{background:var(--medianoche);padding:84px 0}
-  .section-eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);display:block;margin-bottom:14px}
-  h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:8px}
-  .menu-sub{margin-bottom:44px;max-width:36em}
-  .menu-list{max-width:760px}
-  .menu-item{display:flex;align-items:baseline;gap:12px;padding:10px 0}
-  .menu-item .nombre{font-family:"Marcellus",serif;color:#fff;font-size:1.15rem;white-space:nowrap}
-  .menu-item .puntos{flex:1;border-bottom:1px dotted rgba(201,164,92,.5);transform:translateY(-6px)}
-  .menu-item .detalle{color:var(--niebla);font-size:.98rem;max-width:24em;text-align:right}
-
-  /* ---- Cómo funciona ---- */
-  section.pasos{padding-block:84px}
-  .pasos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
-  .paso .num{
-    font-family:"Marcellus",serif;color:var(--oro);font-size:1.05rem;
-    border:1px solid rgba(201,164,92,.5);width:44px;height:44px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  .vacante .rol{font-size:1rem;font-weight:700;color:var(--tinta-texto)}
+  .vacante .meta{font-size:.875rem;color:var(--gris)}
+  .tray-foot{
+    display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;padding-top:18px;
+    border-top:1px solid var(--borde-claro);font-size:.875rem;color:var(--gris);
   }
-  .paso h3{font-family:"Marcellus",serif;font-weight:400;color:#fff;font-size:1.2rem;margin-bottom:8px}
-  .paso p{font-size:.98rem}
+  .tick{color:var(--oro-tinta);font-weight:700}
 
-  /* ---- Precio ---- */
-  section.precio{background:var(--medianoche);padding:84px 0;text-align:center}
-  .precio-card{max-width:460px;margin:0 auto}
-  .monto{font-family:"Marcellus",serif;color:#fff;font-size:3.2rem;margin:18px 0 4px}
-  .monto small{font-size:1.1rem;color:var(--niebla)}
-  .precio ul{list-style:none;margin:26px 0 34px;text-align:left;display:inline-block}
-  .precio li{padding:6px 0 6px 30px;position:relative}
-  .precio li::before{content:"—";color:var(--oro);position:absolute;left:0}
-  .fine{font-size:.88rem;opacity:.75;margin-top:16px}
+  /* ---------- Rejilla de tarjetas ---------- */
+  .rejilla{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;
+    margin-top:clamp(40px,5vw,64px);
+  }
+  .card{border:1px solid var(--borde-claro);border-radius:12px;padding:28px}
+  .card svg{color:var(--oro-tinta);margin-bottom:18px;display:block}
+  .card .titulo{font-size:1.0625rem;font-weight:700;color:var(--tinta-texto);margin-bottom:8px}
+  .card p:last-child{font-size:1rem;line-height:1.5;color:var(--gris)}
 
-  /* ---- FAQ ---- */
-  section.faq{padding-block:84px}
-  .faq-list{max-width:760px;margin-top:36px}
-  .faq-item{border-bottom:1px solid rgba(201,164,92,.22)}
+  /* ---------- Promesa ---------- */
+  .promesa{
+    max-width:880px;margin:0 auto;text-align:center;
+    border:1px solid var(--borde-oscuro);border-radius:12px;padding:clamp(32px,5vw,56px);
+    display:flex;flex-direction:column;align-items:center;gap:18px;
+  }
+  .promesa svg{color:var(--oro)}
+  .promesa h2{font-size:clamp(1.625rem,3vw,2.125rem);line-height:1.15}
+  .promesa p{max-width:640px;font-size:1.0625rem;line-height:1.55;color:var(--niebla)}
+
+  /* ---------- Pasos ---------- */
+  .pasos-head{margin-top:clamp(64px,8vw,96px)}
+  .pasos{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+    gap:clamp(32px,4vw,56px);margin-top:clamp(40px,5vw,64px);
+  }
+  .paso{display:flex;flex-direction:column;gap:12px}
+  .paso .num{font-family:var(--serif);font-size:3.5rem;line-height:1;color:var(--oro)}
+  /* h3 desde A2: se replica el aspecto sans/700 del diseño sobre el h3 heredado. */
+  .paso .titulo{font-family:var(--sans);font-size:1.125rem;font-weight:700;color:var(--marfil);text-wrap:wrap}
+  .paso p:last-child{font-size:1rem;line-height:1.55;color:var(--niebla)}
+
+  /* ---------- Precio ---------- */
+  .precio-wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .precio-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
+    gap:clamp(40px,5vw,72px);align-items:center;margin-top:clamp(40px,5vw,64px);
+  }
+  .precio-col{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .monto{font-family:var(--serif);font-size:clamp(5.5rem,11vw,8.25rem);line-height:1;color:var(--oro-tinta)}
+  .unidad{font-size:.8125rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);margin-top:4px}
+  .ancla{font-style:italic;font-size:1rem;line-height:1.5;color:var(--gris);max-width:360px;margin-top:20px}
+  .incluye{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+  .incluye li{font-size:1.0625rem;line-height:1.5;color:var(--tinta-texto)}
+  .chip-cupon{
+    display:inline-block;border:1px solid var(--oro-tinta);border-radius:6px;padding:2px 8px;
+    font-weight:700;letter-spacing:.08em;color:var(--tinta-texto);
+    background:none;font-family:inherit;font-size:inherit;cursor:pointer;
+  }
+  .chip-cupon:hover{background:rgba(138,106,40,.08)}
+  .fine{font-size:.9375rem;line-height:1.5;color:var(--gris);margin-top:16px}
+
+  /* ---------- FAQ ---------- */
+  .faq-wrap{max-width:800px;margin:0 auto;padding:0 24px}
+  .faq-list{margin-top:clamp(32px,4vw,48px);border-top:1px solid var(--borde-claro)}
+  .faq-item{border-bottom:1px solid var(--borde-claro)}
   .faq-item summary{
-    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-    font-family:"Marcellus",serif;color:#fff;font-size:1.12rem;padding:18px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:20px 0;cursor:pointer;list-style:none;
+    font-size:1.0625rem;font-weight:700;color:var(--tinta-texto);
   }
   .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary::after{content:"+";color:var(--oro);font-size:1.3rem;flex:none;transition:transform .2s}
-  .faq-item[open] summary::after{transform:rotate(45deg)}
-  .faq-item p{padding:0 0 20px;font-size:.98rem;max-width:44em}
+  .faq-item .fx{
+    flex:none;font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--oro-tinta);
+    transition:transform .3s ease;
+  }
+  .faq-item[open] .fx{transform:rotate(45deg)}
+  .faq-item p{padding:0 0 20px;font-size:1rem;line-height:1.6;color:var(--gris);max-width:68ch}
 
-  /* ---- Footer ---- */
-  footer{padding:48px 0;border-top:1px solid rgba(201,164,92,.18)}
-  .foot-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-  footer p{font-size:.9rem;opacity:.8}
+  /* ---------- Cierre ---------- */
+  .cierre{position:relative;isolation:isolate;padding:clamp(96px,12vw,144px) 24px;text-align:center}
+  .cierre img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+  .cierre .velo{position:absolute;inset:0;z-index:-1;background:rgba(22,35,59,.86)}
+  .cierre-inner{max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px}
+  .cierre h2{font-size:clamp(2rem,4vw,3rem);line-height:1.08;color:var(--marfil);text-wrap:pretty}
+  /* :not(.eyebrow) — el eyebrow del cierre también es un <p> y .cierre p le ganaba
+     en especificidad, inflándolo a 18px. Debe quedarse en 12.5px oro, como el diseño. */
+  .cierre p:not(.eyebrow){color:var(--marfil);font-size:1.125rem;line-height:1.5}
+  .cierre .eyebrow{justify-content:center}
+  .cierre-acciones{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
-  @media (max-width:820px){
-    .hero-grid{grid-template-columns:1fr;gap:44px}
-    .tray-card{margin:0 auto}
-    .pasos-grid{grid-template-columns:1fr}
-    .menu-item{flex-direction:column;gap:4px}
-    .menu-item .nombre{white-space:normal}
-    .menu-item .puntos{display:none}
-    .menu-item .detalle{text-align:left;max-width:none}
-    .menu-item{border-bottom:1px dotted rgba(201,164,92,.35);padding:14px 0}
+  /* ---------- Footer ---------- */
+  .site-footer{background:var(--medianoche);color:var(--niebla);padding:clamp(56px,7vw,80px) 24px 32px}
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+    gap:clamp(32px,4vw,64px);
+  }
+  .footer-col{display:flex;flex-direction:column;gap:12px}
+  .footer-titulo{
+    font-size:.75rem;font-weight:700;font-family:var(--sans);letter-spacing:.2em;
+    text-transform:uppercase;color:var(--gris-claro);line-height:1.4;
+  }
+  .footer-col a{color:var(--niebla);text-decoration:none;font-size:.9375rem;transition:color .2s ease}
+  .footer-col a:hover{color:var(--marfil)}
+  .footer-tag{font-size:.9375rem;line-height:1.5;color:var(--niebla);max-width:280px}
+  .footer-bar{
+    display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;
+    margin-top:clamp(40px,5vw,56px);padding-top:24px;border-top:1px solid var(--borde-oscuro);
+  }
+  .footer-bar p{font-size:.875rem;color:var(--gris-claro)}
+  .footer-bar a{font-size:.875rem;color:var(--niebla);text-decoration:none}
+  .footer-bar a:hover{color:var(--marfil)}
+
+  /* ============================================================
+     Responsive — único breakpoint del diseño: 860px
+     ============================================================ */
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .hero-media{position:relative;inset:auto;z-index:auto;order:2;aspect-ratio:16/9;width:100%}
+    .hero-scrim{display:none}
+    .hero-inner{
+      order:1;height:auto;max-height:none;min-height:0;
+      padding:64px 24px 48px;align-items:flex-start;
+    }
+    .hero-copy{gap:20px;max-width:none}
+    .hero .eyebrow{font-size:.71875rem;letter-spacing:.18em;gap:10px}
+    .hero .eyebrow::before{width:22px}
+    .hero h1{font-size:clamp(2.125rem,9vw,2.625rem)}
+    .hero .lead{font-size:1.0625rem}
+    .hero-acciones{flex-direction:column;align-items:stretch;gap:12px}
+    .hero-acciones .btn{text-align:center}
+    .tray-card{max-width:none}
+    .hero-video-btn{right:12px;bottom:12px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .js [data-rv]{opacity:1;transform:none;transition:none}
+    .faq-item .fx{transition:none}
+    .btn,.nav-links a,.footer-col a{transition:none}
   }
 </style>
+
+<!-- ============ Datos estructurados ============ -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -205,16 +442,17 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"¿JobButler es una bolsa de trabajo?","acceptedAnswer":{"@type":"Answer","text":"No. Las bolsas de trabajo te dan un buscador y el trabajo lo haces tú. JobButler es un servicio hecho-por-ti: buscamos, filtramos y rankeamos las vacantes contra tu perfil, optimizamos tu CV para cada una y redactamos los mensajes de contacto. Tú decides a cuáles aplicar."}},
-{"@type":"Question","name":"¿Inventan datos en mi CV?","acceptedAnswer":{"@type":"Answer","text":"Jamás. Optimizamos formato, keywords y orden para que tu CV pase los filtros ATS, pero cada dato sale de tu experiencia real. Nada inventado, nada exagerado."}},
-{"@type":"Question","name":"¿Qué recibo exactamente cada lunes?","acceptedAnswer":{"@type":"Answer","text":"Tu charola semanal: vacantes reales rankeadas con puntaje de compatibilidad, el top filtrado por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar a reclutadores o pedir referidos."}},
-{"@type":"Question","name":"¿Qué pasa justo después de pagar?","acceptedAnswer":{"@type":"Answer","text":"Llenas un formulario de perfil con el puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera lista, que llega en un máximo de 48 horas."}},
-{"@type":"Question","name":"¿Cómo me entregan todo?","acceptedAnswer":{"@type":"Answer","text":"En tu tablero personal, con el historial completo de tu búsqueda, y con soporte directo por WhatsApp."}},
-{"@type":"Question","name":"¿Y si consigo empleo o ya no lo necesito?","acceptedAnswer":{"@type":"Answer","text":"Cancelas cuando quieras, sin plazos forzosos ni penalizaciones: basta un mensaje y no se te vuelve a cobrar."}},
+{"@type":"Question","name":"¿JobButler es una bolsa de trabajo?","acceptedAnswer":{"@type":"Answer","text":"No. Las bolsas de trabajo te dan un buscador y el trabajo lo haces tú. JobButler es un servicio hecho-por-ti: buscamos, filtramos y rankeamos las vacantes contra tu perfil, optimizamos tu CV para cada una y redactamos tus mensajes de contacto. Tú decides a cuáles postularte."}},
+{"@type":"Question","name":"¿Inventan datos en mi CV?","acceptedAnswer":{"@type":"Answer","text":"Jamás. Es nuestra regla más estricta: optimizamos formato, palabras clave y orden para que tu CV pase los filtros ATS, pero cada dato sale de tu experiencia real. Nada inventado, nada exagerado."}},
+{"@type":"Question","name":"¿Qué recibo exactamente cada lunes?","acceptedAnswer":{"@type":"Answer","text":"Tu charola semanal: vacantes reales rankeadas con puntaje de compatibilidad, el top filtrado por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos."}},
+{"@type":"Question","name":"¿Qué pasa justo después de pagar?","acceptedAnswer":{"@type":"Answer","text":"Llenas un formulario de perfil (unos minutos): puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera charola, que llega en máximo 48 horas."}},
+{"@type":"Question","name":"¿Cómo me entregan todo?","acceptedAnswer":{"@type":"Answer","text":"En tu portal personal, con el historial completo de tu búsqueda, y con soporte directo por WhatsApp para ajustar filtros o resolver dudas en el camino."}},
+{"@type":"Question","name":"¿Y si consigo empleo o ya no lo necesito?","acceptedAnswer":{"@type":"Answer","text":"Cancelas cuando quieras, sin plazos forzosos ni penalizaciones: basta un mensaje y no se te vuelve a cobrar. Que canceles porque ya firmaste es el mejor final posible del servicio."}},
 {"@type":"Question","name":"¿Sirve para mi ciudad o mi industria?","acceptedAnswer":{"@type":"Answer","text":"Trabajamos con profesionistas en todo México y filtramos por tu ciudad (o remoto), salario y tipo de rol. Si tu área es muy de nicho, escríbenos antes de unirte y te decimos con honestidad si podemos servirte bien."}},
-{"@type":"Question","name":"¿Quién ve mis datos y mi CV?","acceptedAnswer":{"@type":"Answer","text":"Solo el equipo que prepara tu entrega semanal. Tu perfil se usa únicamente para buscar y rankear vacantes para ti; nunca lo compartimos ni lo vendemos."}}
+{"@type":"Question","name":"¿Quién ve mis datos y mi CV?","acceptedAnswer":{"@type":"Answer","text":"Solo el equipo que prepara tu entrega semanal. Tu perfil se usa únicamente para buscar y rankear vacantes para ti; nunca lo compartimos ni lo vendemos. Los detalles están en nuestro aviso de privacidad."}}
 ]}
 </script>
+
 <!-- ============ Analytics JobButler ============ -->
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FFX7Y2XMXC"></script>
@@ -234,8 +472,6 @@
   fbq('init', '1010331998433627');
   fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1010331998433627&ev=PageView&noscript=1"/></noscript>
 <!-- Eventos del embudo -->
 <script>
   document.addEventListener('DOMContentLoaded', function () {
@@ -243,7 +479,7 @@
       el.addEventListener('click', function () {
         if (window.gtag) gtag('event', 'begin_checkout', {
           currency: 'MXN', value: 249,
-          items: [{ item_name: 'Membresia JobButler' }]
+          items: [{ item_id: 'membresia_mensual', item_name: 'Membresia JobButler', price: 249, quantity: 1 }]
         });
         if (window.fbq) fbq('track', 'InitiateCheckout', { currency: 'MXN', value: 249 });
       });
@@ -254,183 +490,531 @@
         if (window.fbq) fbq('track', 'Lead', { content_name: 'Checklist ATS' });
       });
     });
+    // Cupón BUTLER100: evento propio para segmentar a quien lo canjea (primer mes $149,
+    // no los 249 de lista que reporta begin_checkout).
+    document.querySelectorAll('.chip-cupon').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (window.gtag) gtag('event', 'select_promotion', { promotion_id: 'BUTLER100' });
+        if (window.fbq) fbq('trackCustom', 'CouponView', { code: 'BUTLER100' });
+      });
+    });
   });
 </script>
 <!-- ============ /Analytics JobButler ============ -->
 </head>
 <body>
+<!-- Meta Pixel (sin JS). Va en <body>: el content model de <noscript> dentro de
+     <head> solo admite link/style/meta, y un <img> ahí cierra el <head> antes de tiempo. -->
+<noscript><img height="1" width="1" alt="" style="display:none"
+  src="https://www.facebook.com/tr?id=1010331998433627&ev=PageView&noscript=1"/></noscript>
 
-<nav class="wrap">
-  <div class="nav-inner">
-    <a class="brand" href="#" aria-label="JobButler inicio">
-      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 20 L28 29 L28 35 L10 44 Z M54 20 L36 29 L36 35 L54 44 Z" fill="#C9A45C"/><circle cx="32" cy="32" r="5" fill="#C9A45C"/></svg>
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header">
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="/">
+      <svg width="26" height="16" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+        <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+        <rect x="16" y="8" width="8" height="8" rx="2"/>
+      </svg>
       <span>JobButler</span>
     </a>
-    <div class="nav-actions">
-      <a class="nav-cta" href="/blog/">Blog</a>
-      <a class="nav-cta" href="https://app.jobbutler.com.mx">Acceso clientes</a>
-      <a class="nav-cta" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Únete</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero wrap">
-  <div class="hero-grid">
-    <div>
-      <span class="eyebrow">Membresía de búsqueda de empleo · México</span>
-      <h1>Tu <em>mayordomo</em> de búsqueda de empleo.</h1>
-      <p class="lead">Deja de perseguir vacantes. Cada lunes te servimos las mejores oportunidades para tu perfil — con tu CV optimizado y mensajes listos para enviar.</p>
-      <a class="cta" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Quiero mi primera lista</a>
-      <span class="cta-note">Tu primera lista llega en 48 horas. Cancela cuando quieras.</span>
-    </div>
-    <div class="charola">
-      <div class="tray-card" role="img" aria-label="Ejemplo del paquete semanal de JobButler: tres vacantes con puntaje de compatibilidad, CV optimizado y mensajes listos">
-        <div class="tray-head">
-          <strong>Tu semana, servida</strong>
-          <small>Lunes</small>
-        </div>
-        <div class="vacante">
-          <div class="fit">10</div>
-          <div><p class="rol">Contador Sr. — Zapopan</p><p>En tu ciudad · sueldo dentro de tu rango</p></div>
-        </div>
-        <div class="vacante">
-          <div class="fit">9</div>
-          <div><p class="rol">Contador Independiente — Remoto</p><p>100% remoto · empata con tu experiencia</p></div>
-        </div>
-        <div class="vacante">
-          <div class="fit">8</div>
-          <div><p class="rol">Analista Contable — Guadalajara</p><p>Híbrido · industria de tu interés</p></div>
-        </div>
-        <div class="tray-foot">
-          <span><b>✓</b> CV optimizado</span>
-          <span><b>✓</b> 2 mensajes listos</span>
-        </div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/blog/">Blog</a>
+        <a href="/checklist">Analizador ATS</a>
+        <a href="https://app.jobbutler.com.mx">Acceso clientes</a>
       </div>
+      <a class="btn btn--nav" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Únete</a>
     </div>
-  </div>
+  </nav>
 </header>
 
-<section class="wrap" style="padding:12px 24px 0">
-  <a href="/checklist" style="display:block;background:var(--oro);color:var(--tinta);text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:700">
-    🎩 Gratis: analiza tu CV contra los filtros ATS y ve tu puntaje →
-  </a>
-</section>
+<main>
 
-<section class="menu">
-  <div class="wrap">
-    <span class="section-eyebrow">El servicio</span>
-    <h2>Cada lunes, servido.</h2>
-    <p class="menu-sub">Un equipo de personas + IA trabaja tu búsqueda toda la semana. Tú solo revisas tu tablero y aplicas.</p>
-    <div class="menu-list">
-      <div class="menu-item">
-        <span class="nombre">Vacantes rankeadas</span><span class="puntos"></span>
-        <span class="detalle">Puntaje de compatibilidad 1–10 calculado contra tu perfil real</span>
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" aria-label="JobButler">
+    <div class="hero-media">
+      <picture>
+        <source type="image/avif"
+                srcset="hero-640.avif 640w, hero-960.avif 960w, hero-1280.avif 1280w, hero-1600.avif 1600w"
+                sizes="100vw">
+        <source type="image/webp"
+                srcset="hero-640.webp 640w, hero-960.webp 960w, hero-1280.webp 1280w, hero-1600.webp 1600w"
+                sizes="100vw">
+        <img src="hero-1280.jpg" width="1600" height="900"
+             alt="Charola de plata con tarjetas marfil y un moño dorado"
+             fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Membresía de búsqueda de empleo · México</p>
+        <h1>Tu <span class="oro">mayordomo</span> de búsqueda de empleo.</h1>
+        <p class="lead">Deja de perseguir vacantes. Cada lunes te servimos las mejores oportunidades para tu perfil, con tu CV optimizado y mensajes listos para enviar.</p>
+        <div class="hero-acciones">
+          <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Quiero mi primera lista</a>
+          <a class="btn btn--fantasma" href="/checklist">Analiza tu CV gratis →</a>
+        </div>
+        <p class="hero-nota">Tu primera charola llega en máximo 48 horas. Sin plazos forzosos: cancela cuando quieras.</p>
       </div>
-      <div class="menu-item">
-        <span class="nombre">Top 10 para aplicar hoy</span><span class="puntos"></span>
-        <span class="detalle">Filtradas por tu salario mínimo, tu ciudad y tu modalidad</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROBLEMA
+       ============================================================ -->
+  <section class="sec sec--marfil" aria-labelledby="problema-txt">
+    <div class="wrap">
+      <div class="bloque-centro bloque-centro--amplio" data-rv>
+        <p class="eyebrow eyebrow--centro">El segundo trabajo</p>
+        <p class="declaracion" id="problema-txt">Buscar empleo es un segundo trabajo que nadie te paga. Aplicas de noche, tu CV se pierde en un filtro automático y la vacante que te ilusionó llevaba semanas cerrada. No te falta talento: te faltan tiempo y método.</p>
       </div>
-      <div class="menu-item">
-        <span class="nombre">CV optimizado</span><span class="puntos"></span>
-        <span class="detalle">Ajustado para pasar los filtros ATS de tus mejores vacantes — sin inventar nada</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SOLUCIÓN
+       ============================================================ -->
+  <section class="sec sec--lino" aria-labelledby="h2-solucion">
+    <div class="wrap">
+      <div class="duo" data-rv>
+
+        <div>
+          <p class="eyebrow">La charola del lunes</p>
+          <h2 id="h2-solucion">Cada lunes, servido.</h2>
+          <p class="sub">Un equipo de personas + IA trabaja tu búsqueda toda la semana. Tú solo revisas tu charola y decides a cuáles postularte.</p>
+
+          <ul class="beneficios">
+            <li class="beneficio">
+              <svg width="20" height="12" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+                <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+                <rect x="16" y="8" width="8" height="8" rx="2"/>
+              </svg>
+              <span><strong>Tiempo recuperado</strong> — Nosotros buscamos, filtramos y rankeamos. Tú revisas tu charola en minutos, no en noches.</span>
+            </li>
+            <li class="beneficio">
+              <svg width="20" height="12" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+                <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+                <rect x="16" y="8" width="8" height="8" rx="2"/>
+              </svg>
+              <span><strong>Avance visible cada semana</strong> — Cada lunes hay evidencia tangible: vacantes nuevas, CV listo, mensajes listos.</span>
+            </li>
+            <li class="beneficio">
+              <svg width="20" height="12" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+                <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+                <rect x="16" y="8" width="8" height="8" rx="2"/>
+              </svg>
+              <span><strong>Sin inventos</strong> — Tu CV pasa los filtros ATS con tu experiencia real. Jamás inventamos datos.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tray-card">
+          <div class="tray-head">
+            <h3>Tu charola de esta semana</h3>
+            <span class="badge">Ejemplo</span>
+          </div>
+          <ul class="vacantes">
+            <li class="vacante">
+              <span class="fit"><span class="sr-only">Compatibilidad </span>10<span class="sr-only"> de 10</span></span>
+              <p class="rol">Contador Sr. — Zapopan</p>
+              <p class="meta">En tu ciudad · sueldo dentro de tu rango</p>
+            </li>
+            <li class="vacante">
+              <span class="fit"><span class="sr-only">Compatibilidad </span>9<span class="sr-only"> de 10</span></span>
+              <p class="rol">Contador independiente — Remoto</p>
+              <p class="meta">100% remoto · empata con tu experiencia</p>
+            </li>
+            <li class="vacante">
+              <span class="fit"><span class="sr-only">Compatibilidad </span>8<span class="sr-only"> de 10</span></span>
+              <p class="rol">Analista contable — Guadalajara</p>
+              <p class="meta">Híbrido · industria de tu interés</p>
+            </li>
+          </ul>
+          <div class="tray-foot">
+            <span><span class="tick" aria-hidden="true">✓</span> CV optimizado para ATS</span>
+            <span><span class="tick" aria-hidden="true">✓</span> 2 mensajes listos</span>
+          </div>
+        </div>
+
       </div>
-      <div class="menu-item">
-        <span class="nombre">Mensajes de contacto</span><span class="puntos"></span>
-        <span class="detalle">Redactados para cada vacante, listos para enviar a reclutadores</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       QUÉ TRAE
+       ============================================================ -->
+  <section class="sec sec--marfil" aria-labelledby="h2-categoria">
+    <div class="wrap">
+      <div class="bloque-centro" data-rv>
+        <p class="eyebrow eyebrow--centro">Una categoría propia</p>
+        <h2 id="h2-categoria">Ni bolsa de trabajo, ni coach.</h2>
+        <p class="sub">La bolsa te da un buscador. El coach te da consejos. JobButler te entrega el trabajo ya hecho.</p>
+      </div>
+
+      <div class="rejilla" data-rv>
+        <div class="card">
+          <svg width="24" height="14" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+            <rect x="16" y="8" width="8" height="8" rx="2"/>
+          </svg>
+          <p class="titulo">Vacantes reales, rankeadas</p>
+          <p>Con puntaje de compatibilidad del 1 al 10, calculado contra tu perfil real.</p>
+        </div>
+        <div class="card">
+          <svg width="24" height="14" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+            <rect x="16" y="8" width="8" height="8" rx="2"/>
+          </svg>
+          <p class="titulo">El top filtrado para ti</p>
+          <p>Por tu salario mínimo, tu ciudad y tu modalidad: remoto, híbrido o presencial.</p>
+        </div>
+        <div class="card">
+          <svg width="24" height="14" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+            <rect x="16" y="8" width="8" height="8" rx="2"/>
+          </svg>
+          <p class="titulo">CV optimizado para ATS</p>
+          <p>Ajustado para tus 2 o 3 mejores vacantes de la semana. Sin inventar nada.</p>
+        </div>
+        <div class="card">
+          <svg width="24" height="14" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+            <rect x="16" y="8" width="8" height="8" rx="2"/>
+          </svg>
+          <p class="titulo">Mensajes de contacto listos</p>
+          <p>Redactados para enviar a reclutadores o para pedir referidos. Solo copia y envía.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="pasos wrap">
-  <span class="section-eyebrow">Cómo funciona</span>
-  <h2>Tres pasos y estás dentro.</h2>
-  <div class="pasos-grid">
-    <div class="paso">
-      <div class="num">1</div>
-      <h3>Cuéntanos de ti</h3>
-      <p>Únete y responde nuestro cuestionario: qué buscas, dónde, tu salario mínimo y tu CV actual. Toma 10 minutos.</p>
-    </div>
-    <div class="paso">
-      <div class="num">2</div>
-      <h3>Recibe tu primera lista</h3>
-      <p>En 48 horas tienes tu primer paquete: vacantes reales, rankeadas y filtradas para ti.</p>
-    </div>
-    <div class="paso">
-      <div class="num">3</div>
-      <h3>Cada lunes, tu paquete</h3>
-      <p>Tu tablero personal se actualiza cada semana con vacantes frescas, CVs y mensajes. Tú aplicas y avanzas.</p>
-    </div>
-  </div>
-</section>
+  <!-- ============================================================
+       CONFIANZA + CÓMO FUNCIONA
+       ============================================================ -->
+  <section class="sec sec--navy">
+    <div class="wrap">
 
-<section class="precio">
-  <div class="wrap precio-card">
-    <span class="section-eyebrow">Membresía</span>
-    <h2>Un precio. Todo incluido.</h2>
-    <div class="monto">$249 <small>MXN / mes</small></div>
-    <ul>
-      <li>Paquete semanal completo, cada lunes</li>
-      <li>Tablero personal con historial de tu búsqueda</li>
-      <li>Soporte directo por WhatsApp</li>
-      <li>Sin plazos forzosos — cancela cuando quieras</li>
-    </ul>
-    <br>
-    <a class="cta" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Empezar hoy</a>
-    <p class="fine">¿Dudas antes de unirte? Escríbenos: <a href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a></p>
-  </div>
-</section>
+      <div class="promesa" data-rv>
+        <svg width="44" height="26" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+          <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+          <rect x="16" y="8" width="8" height="8" rx="2"/>
+        </svg>
+        <h2>Jamás inventamos datos en tu CV.</h2>
+        <p>Es nuestra regla más estricta. Optimizamos formato, palabras clave y orden para que tu CV pase los filtros ATS, pero cada línea sale de tu experiencia real. Nada inventado, nada exagerado.</p>
+      </div>
 
-<section class="faq" id="preguntas">
-  <div class="wrap">
-    <span class="section-eyebrow">Preguntas frecuentes</span>
-    <h2>Antes de unirte</h2>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>¿JobButler es una bolsa de trabajo?</summary>
-        <p>No. Las bolsas de trabajo te dan un buscador y el trabajo lo haces tú. JobButler es un servicio hecho-por-ti: nosotros buscamos, filtramos y rankeamos las vacantes contra tu perfil, optimizamos tu CV para cada una y te redactamos los mensajes de contacto. Tú decides a cuáles aplicar.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Inventan datos en mi CV?</summary>
-        <p>Jamás. Es nuestra regla más estricta: optimizamos formato, keywords y orden para que tu CV pase los filtros ATS, pero cada dato sale de tu experiencia real. Nada inventado, nada exagerado.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Qué recibo exactamente cada lunes?</summary>
-        <p>Tu charola semanal: vacantes reales rankeadas con puntaje de compatibilidad, el top filtrado por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar a reclutadores o pedir referidos.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Qué pasa justo después de pagar?</summary>
-        <p>Llenas un formulario de perfil (unos minutos): puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera lista, que llega en un máximo de 48 horas.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Cómo me entregan todo?</summary>
-        <p>En tu tablero personal, con el historial completo de tu búsqueda, y con soporte directo por WhatsApp para ajustar filtros o resolver dudas en el camino.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Y si consigo empleo o ya no lo necesito?</summary>
-        <p>Cancelas cuando quieras, sin plazos forzosos ni penalizaciones: basta un mensaje y no se te vuelve a cobrar. Que canceles porque ya firmaste es el mejor final posible del servicio.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Sirve para mi ciudad o mi industria?</summary>
-        <p>Trabajamos con profesionistas en todo México y filtramos por tu ciudad (o remoto), salario y tipo de rol. Si tu área es muy de nicho, escríbenos antes de unirte y te decimos con honestidad si podemos servirte bien.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Quién ve mis datos y mi CV?</summary>
-        <p>Solo el equipo que prepara tu entrega semanal. Tu perfil se usa únicamente para buscar y rankear vacantes para ti; nunca lo compartimos ni lo vendemos. Los detalles están en nuestro <a href="/privacidad">aviso de privacidad</a>.</p>
-      </details>
+      <div class="bloque-centro pasos-head" data-rv>
+        <p class="eyebrow eyebrow--centro">Cómo funciona</p>
+        <h2>Tres pasos y estás dentro.</h2>
+      </div>
+
+      <ol class="pasos" data-rv>
+        <li class="paso">
+          <span class="num" aria-hidden="true">1</span>
+          <h3 class="titulo">Cuéntanos de ti</h3>
+          <p>Únete y responde un cuestionario breve: qué buscas, dónde, tu salario mínimo y tu CV actual. Toma unos diez minutos.</p>
+        </li>
+        <li class="paso">
+          <span class="num" aria-hidden="true">2</span>
+          <h3 class="titulo">Recibe tu primera charola</h3>
+          <p>En máximo 48 horas tienes tu primera entrega: vacantes reales, rankeadas y filtradas para ti.</p>
+        </li>
+        <li class="paso">
+          <span class="num" aria-hidden="true">3</span>
+          <h3 class="titulo">Cada lunes, tu charola</h3>
+          <p>Tu portal personal se actualiza cada semana con vacantes frescas, tu CV y tus mensajes. Tú aplicas y avanzas.</p>
+        </li>
+      </ol>
+
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap foot-inner">
-    <a class="brand" href="#" aria-label="JobButler">
-      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 20 L28 29 L28 35 L10 44 Z M54 20 L36 29 L36 35 L54 44 Z" fill="#C9A45C"/><circle cx="32" cy="32" r="5" fill="#C9A45C"/></svg>
-      <span>JobButler</span>
-    </a>
-    <p>Hecho en México 🇲🇽 · JobButler © 2026 · Servicio operado por personas + IA · <a href="/privacidad">Aviso de privacidad</a></p>
+  <!-- ============================================================
+       PRECIO
+       ============================================================ -->
+  <section class="sec sec--marfil" aria-labelledby="h2-precio">
+    <div class="precio-wrap">
+      <div class="bloque-centro" data-rv>
+        <p class="eyebrow eyebrow--centro">Membresía</p>
+        <h2 id="h2-precio">Un precio. Todo incluido.</h2>
+      </div>
+
+      <div class="precio-grid" data-rv>
+        <div class="precio-col">
+          <p class="monto">$249</p>
+          <p class="unidad">MXN al mes</p>
+          <p class="ancla">Menos que una consulta con un coach, y te entregan trabajo hecho, no consejos.</p>
+        </div>
+
+        <div>
+          <ul class="incluye">
+            <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Charola completa cada lunes: vacantes, CV y mensajes</li>
+            <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Portal personal con el historial de tu búsqueda</li>
+            <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Soporte directo por WhatsApp</li>
+            <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Sin plazos forzosos: cancela cuando quieras</li>
+          </ul>
+          <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Empieza hoy — $249 MXN/mes</a>
+          <p class="fine">Con el cupón <button type="button" class="chip-cupon" aria-label="Cupon BUTLER100, cien pesos de descuento el primer mes">BUTLER100</button> tu primer mes cuesta $149 en vez de $249.</p>
+          <p class="fine">¿Dudas antes de unirte? Escríbenos a <a class="link-sutil" href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+       ============================================================ -->
+  <section class="sec sec--lino" id="preguntas" aria-labelledby="h2-faq">
+    <div class="faq-wrap">
+      <div data-rv>
+        <div class="bloque-centro">
+          <p class="eyebrow eyebrow--centro">Preguntas frecuentes</p>
+          <h2 id="h2-faq">Antes de unirte</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary><span>¿JobButler es una bolsa de trabajo?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>No. Las bolsas de trabajo te dan un buscador y el trabajo lo haces tú. JobButler es un servicio hecho-por-ti: buscamos, filtramos y rankeamos las vacantes contra tu perfil, optimizamos tu CV para cada una y redactamos tus mensajes de contacto. Tú decides a cuáles postularte.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Inventan datos en mi CV?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Jamás. Es nuestra regla más estricta: optimizamos formato, palabras clave y orden para que tu CV pase los filtros ATS, pero cada dato sale de tu experiencia real. Nada inventado, nada exagerado.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Qué recibo exactamente cada lunes?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Tu charola semanal: vacantes reales rankeadas con puntaje de compatibilidad, el top filtrado por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Qué pasa justo después de pagar?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Llenas un formulario de perfil (unos minutos): puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera charola, que llega en máximo 48 horas.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Cómo me entregan todo?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>En tu portal personal, con el historial completo de tu búsqueda, y con soporte directo por WhatsApp para ajustar filtros o resolver dudas en el camino.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Y si consigo empleo o ya no lo necesito?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Cancelas cuando quieras, sin plazos forzosos ni penalizaciones: basta un mensaje y no se te vuelve a cobrar. Que canceles porque ya firmaste es el mejor final posible del servicio.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Sirve para mi ciudad o mi industria?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Trabajamos con profesionistas en todo México y filtramos por tu ciudad (o remoto), salario y tipo de rol. Si tu área es muy de nicho, escríbenos antes de unirte y te decimos con honestidad si podemos servirte bien.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Quién ve mis datos y mi CV?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Solo el equipo que prepara tu entrega semanal. Tu perfil se usa únicamente para buscar y rankear vacantes para ti; nunca lo compartimos ni lo vendemos. Los detalles están en nuestro <a class="link-sutil" href="/privacidad">aviso de privacidad</a>.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CIERRE
+       ============================================================ -->
+  <section class="cierre" aria-labelledby="h2-cierre">
+    <picture>
+      <source type="image/avif" srcset="closing-960.avif 960w, closing-1440.avif 1440w" sizes="100vw">
+      <source type="image/webp" srcset="closing-960.webp 960w, closing-1440.webp 1440w" sizes="100vw">
+      <img src="closing-1440.webp" alt="" aria-hidden="true"
+           width="1440" height="810" loading="lazy" decoding="async">
+    </picture>
+    <div class="velo" aria-hidden="true"></div>
+
+    <div class="cierre-inner" data-rv>
+      <p class="eyebrow eyebrow--centro">Tu siguiente lunes</p>
+      <h2 id="h2-cierre">Tu primera charola puede estar servida en 48 horas.</h2>
+      <p>Únete hoy, cuéntanos qué buscas y deja el trabajo pesado en nuestras manos.</p>
+      <div class="cierre-acciones">
+        <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Quiero mi primera lista</a>
+        <a class="btn btn--fantasma" href="/checklist">Analiza tu CV gratis →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <a class="brand" href="/">
+          <svg width="26" height="16" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+            <rect x="16" y="8" width="8" height="8" rx="2"/>
+          </svg>
+          <span>JobButler</span>
+        </a>
+        <p class="footer-tag">Tu mayordomo de búsqueda de empleo. Servido cada lunes.</p>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="foot-explora">
+        <p class="footer-titulo" id="foot-explora">Explora</p>
+        <a href="/blog/">Blog</a>
+        <a href="/checklist">Analizador ATS gratis</a>
+        <a href="https://app.jobbutler.com.mx">Acceso clientes</a>
+        <a href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Únete</a>
+      </nav>
+
+      <div class="footer-col">
+        <p class="footer-titulo">Contacto</p>
+        <a href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a>
+        <a href="https://www.instagram.com/jobbutler.mx/">Instagram · @jobbutler.mx</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bar">
+      <p>Hecho en México 🇲🇽 · JobButler © 2026 · Servicio operado por personas + IA</p>
+      <a href="/privacidad">Aviso de privacidad</a>
+    </div>
   </div>
 </footer>
+
+<!-- ============================================================
+     Comportamiento: reveal, acordeón FAQ y video del hero
+     ============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- 1. Reveal al scroll ---- */
+  var bloques = document.querySelectorAll('[data-rv]');
+  if (!('IntersectionObserver' in window) || reduced) {
+    Array.prototype.forEach.call(bloques, function (el) { el.classList.add('rv-on'); });
+  } else {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('rv-on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    Array.prototype.forEach.call(bloques, function (el) { io.observe(el); });
+  }
+
+  /* ---- 2. Acordeón FAQ exclusivo (una abierta a la vez) ---- */
+  var items = document.querySelectorAll('.faq-item');
+  Array.prototype.forEach.call(items, function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      Array.prototype.forEach.call(items, function (otro) {
+        if (otro !== d && otro.open) otro.open = false;
+      });
+    });
+  });
+
+  /* ---- 3. Video del hero: carga condicional + control de pausa (WCAG 2.2.2) ---- */
+  var caja = document.querySelector('.hero-media');
+  var hero = document.querySelector('.hero');
+  if (!caja || !hero) return;
+
+  var esEscritorio = window.matchMedia && window.matchMedia('(min-width: 861px)').matches;
+  var conn = navigator.connection || {};
+  var saveData = conn.saveData === true;
+  var redLenta = /2g/.test(conn.effectiveType || '');
+  if (reduced || !esEscritorio || saveData || redLenta) return;
+
+  var CLAVE = 'jb:hero-video';
+  function leerPref() { try { return window.localStorage.getItem(CLAVE); } catch (e) { return null; } }
+  function guardarPref(valor) { try { window.localStorage.setItem(CLAVE, valor); } catch (e) {} }
+
+  var ICONO_PAUSA = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+                    '<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>';
+  var ICONO_PLAY  = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+                    '<path d="M4 2.5v11l10-5.5z"/></svg>';
+
+  function montar() {
+    var pausado = leerPref() === 'pausa';
+
+    var v = document.createElement('video');
+    v.muted = true; v.defaultMuted = true;
+    v.loop = true; v.playsInline = true;
+    v.autoplay = !pausado;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true');
+    v.setAttribute('tabindex', '-1');
+    v.preload = pausado ? 'none' : 'auto';
+    v.poster = 'hero-poster.webp';
+    v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease';
+    v.src = 'hero-loop.mp4';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hero-video-btn';
+
+    function pintar() {
+      var etiqueta = pausado ? 'Reproducir la animación de fondo' : 'Pausar la animación de fondo';
+      btn.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+      btn.setAttribute('aria-label', etiqueta);
+      btn.title = etiqueta;
+      btn.innerHTML = pausado ? ICONO_PLAY : ICONO_PAUSA;
+    }
+    function reproducir() {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { pausado = true; pintar(); });
+    }
+    function quitar() {
+      if (v.parentNode) v.parentNode.removeChild(v);
+      if (btn.parentNode) btn.parentNode.removeChild(btn);
+    }
+
+    btn.addEventListener('click', function () {
+      pausado = !pausado;
+      guardarPref(pausado ? 'pausa' : 'reproduce');
+      if (pausado) { v.pause(); } else { v.preload = 'auto'; reproducir(); }
+      pintar();
+    });
+
+    v.addEventListener('playing', function () { v.style.opacity = '1'; });
+    v.addEventListener('error', quitar);
+
+    pintar();
+    caja.appendChild(v);
+    hero.appendChild(btn);
+    if (!pausado) reproducir();
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { if (!pausado) reproducir(); }
+          else { v.pause(); }
+        });
+      }, { threshold: 0.05 }).observe(v);
+    }
+  }
+
+  function diferir() {
+    if (window.requestIdleCallback) window.requestIdleCallback(montar);
+    else window.setTimeout(montar, 200);
+  }
+
+  if (document.readyState === 'complete') diferir();
+  else window.addEventListener('load', diferir);
+})();
+</script>
 
 </body>
 </html>
