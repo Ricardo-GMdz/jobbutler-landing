@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://jobbutler.com.mx/gracias">
 <meta name="theme-color" content="#16233B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316233B'/%3E%3Cpath d='M14 22 L28 30 L28 34 L14 42 Z M50 22 L36 30 L36 34 L50 42 Z' fill='%23C9A45C'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23C9A45C'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316233B'/%3E%3Cg fill='%23C9A45C' transform='translate(12,20)'%3E%3Cpath d='M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z'/%3E%3Cpath d='M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z'/%3E%3Crect x='16' y='8' width='8' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -61,150 +61,99 @@
   });
 </script>
 <!-- ============ /Analytics JobButler ============ -->
+<link rel="stylesheet" href="/blog/blog.css">
 <style>
-  :root{
-    --tinta:#16233B; --medianoche:#0F1829; --marfil:#F7F3EA;
-    --oro:#C9A45C; --oro-palido:#E3CD9A; --niebla:#B9C2D4;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    background:var(--tinta); color:var(--niebla);
-    font-family:"Alegreya Sans",system-ui,sans-serif;
-    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
-    min-height:100vh; display:flex; flex-direction:column;
-  }
-  h1{font-family:"Marcellus",serif;font-weight:400;color:#fff;text-wrap:balance}
-  a{color:var(--oro-palido)}
-  .wrap{max-width:640px;margin:0 auto;padding:0 24px;width:100%}
-  nav{padding:22px 0}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-  .brand span{font-family:"Marcellus",serif;font-size:1.35rem;color:var(--oro);letter-spacing:.02em}
-  main{flex:1;display:flex;align-items:center;padding-block:48px 72px}
-  .card{
-    background:var(--medianoche);border:1px solid rgba(201,164,92,.22);
-    border-top:4px solid var(--oro);border-radius:8px;
-    padding:44px 40px;text-align:center;width:100%;
-    box-shadow:0 24px 60px rgba(0,0,0,.4);
-    animation:servir .6s ease-out both;
-  }
-  @keyframes servir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.card{animation:none}}
-  .seal{
-    width:72px;height:72px;border-radius:50%;margin:0 auto 24px;
-    background:rgba(201,164,92,.12);border:1px solid rgba(201,164,92,.4);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .eyebrow{
-    display:inline-block;font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--oro);margin-bottom:14px;
-  }
-  h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.14;margin-bottom:16px}
-  h1 em{font-style:normal;color:var(--oro)}
-  .lead{font-size:1.12rem;max-width:34em;margin:0 auto 32px}
-  .pasos{text-align:left;max-width:420px;margin:0 auto 32px;list-style:none;counter-reset:p}
-  .pasos li{
-    position:relative;padding:12px 0 12px 46px;counter-increment:p;
-    border-bottom:1px dashed rgba(201,164,92,.2);
-  }
+  /* Una sola superficie: marfil, sin tarjetas anidadas. Tokens y logo desde blog.css. */
+  body{min-height:100vh;display:flex;flex-direction:column}
+  main{flex:1;padding-block:40px 24px}
+  .eyebrow{display:block;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-tinta);margin-bottom:8px}
+  main h1{font-size:clamp(1.9rem,4vw,2.5rem);margin-bottom:16px}
+  .aviso{display:flex;gap:12px;align-items:flex-start;border-left:3px solid var(--oro);padding:4px 0 4px 14px;margin-bottom:32px;font-size:1.1rem}
+  .aviso strong{color:var(--tinta)}
+  main h2{font-size:1.6rem;margin-bottom:6px}
+  .sub{color:var(--gris);margin-bottom:16px}
+  #onboarding{margin:0 0 32px}
+  #onboarding iframe{display:block;border:0;border-radius:var(--radio)}
+  .pasos{list-style:none;counter-reset:p;margin:0 0 24px}
+  .pasos li{position:relative;padding:10px 0 10px 44px;counter-increment:p;border-bottom:1px solid var(--borde-claro)}
   .pasos li:last-child{border-bottom:0}
-  .pasos li::before{
-    content:counter(p);position:absolute;left:0;top:11px;
-    width:30px;height:30px;border-radius:50%;
-    border:1px solid rgba(201,164,92,.5);color:var(--oro);
-    font-family:"Marcellus",serif;font-size:.95rem;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .pasos b{color:#fff;font-weight:700}
-  .contacto{font-size:.95rem;opacity:.85;margin-top:8px}
-  footer{padding:36px 0;border-top:1px solid rgba(201,164,92,.16);text-align:center}
-  footer p{font-size:.88rem;opacity:.75}
+  .pasos li::before{content:counter(p);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;
+    border:1px solid var(--borde-oro);color:var(--oro-tinta);font-family:"Marcellus",serif;
+    display:flex;align-items:center;justify-content:center}
+  .pasos b{color:var(--tinta)}
+  .contacto{color:var(--gris);font-size:.95rem}
+  .blogfoot{margin-top:24px}
 </style>
 </head>
 <body>
 
-<nav class="wrap">
-  <a class="brand" href="/" aria-label="JobButler inicio">
-    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 20 L28 29 L28 35 L10 44 Z M54 20 L36 29 L36 35 L54 44 Z" fill="#C9A45C"/><circle cx="32" cy="32" r="5" fill="#C9A45C"/></svg>
-    <span>JobButler</span>
-  </a>
-</nav>
+<header class="blognav"><nav class="wrap" aria-label="Principal"><a class="brand" href="/"><svg width="26" height="16" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/><path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/><rect x="16" y="8" width="8" height="8" rx="2"/></svg><span>JobButler</span></a></nav></header>
 
 <main>
   <div class="wrap">
-    <div class="card">
-      <div class="seal" aria-hidden="true">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 L9 17 L4 12"/></svg>
-      </div>
-      <span class="eyebrow">Pago confirmado</span>
-      <h1>¡Listo! Ya eres <em>miembro</em> de JobButler.</h1>
-      <p class="lead">Gracias por unirte. A partir de ahora tu búsqueda de empleo la trabajamos nosotros — personas + IA, cada semana.</p>
-      <ol class="pasos">
-        <li><b>Cuéntanos de ti (10 min).</b> Qué buscas, dónde, tu salario mínimo y tu CV actual.</li>
-        <li><b>Revisa tu correo.</b> Te llega el recibo de Stripe y la confirmación de tu alta.</li>
-        <li><b>Tu primera lista, en 48 horas.</b> Vacantes rankeadas para tu perfil, con CV optimizado y mensajes listos.</li>
-      </ol>
+    <span class="eyebrow">Pago confirmado</span>
+    <h1>Listo, ya eres miembro de JobButler.</h1>
+    <p class="aviso"><span><strong>Te escribimos por WhatsApp con tu acceso al portal.</strong> Guarda el mensaje: ahí entras a ver cada charola.</span></p>
 
-      <!-- TALLY-FORM-EMBED-START -->
-      <!-- Cuestionario de onboarding. Para activarlo (ver docs/guia-tally-onboarding.md):
-           reemplaza el valor 'TALLY_FORM_ID' de la línea `var FORM_ID` por el id real del form
-           de Tally (el <ID> de https://tally.so/r/<ID>). Eso es TODO el cambio.
-           El script inyecta ?session_id= (que Stripe deja en la URL) como campo oculto para
-           amarrar cada respuesta con su pago. Mientras siga en 'TALLY_FORM_ID', se muestra el
-           aviso interino de "te lo enviamos por correo" y no se carga ningún iframe. -->
-      <div id="onboarding" style="margin:4px auto 8px">
-        <p id="tally-fallback" class="contacto">
-          Estamos preparando tu cuestionario de onboarding —
-          <b>te lo enviamos por correo en las próximas horas</b>.
-        </p>
-      </div>
-      <script>
-        (function () {
-          var FORM_ID = 'gDr8YO'; // Onboarding — Membresía JobButler (tally.so/r/gDr8YO)
-          if (FORM_ID === 'TALLY_FORM_ID') return; // aún en placeholder: se deja el aviso por correo
-          var sid = new URLSearchParams(window.location.search).get('session_id') || '';
-          if (sid.indexOf('cs_') !== 0) sid = ''; // solo ids reales de Stripe Checkout (cs_...)
-          // Sin transparentBackground: el form pinta su fondo blanco siempre.
-          // (Con transparencia, Chrome bloquea iframes claros sobre página oscura
-          // por mismatch de color-scheme y pinta un fondo opaco — form invisible.)
-          var src = 'https://tally.so/embed/' + FORM_ID +
-            '?alignLeft=1&hideTitle=1&dynamicHeight=1' +
-            (sid ? '&session_id=' + encodeURIComponent(sid) : '');
-          // createElement + setAttribute (nunca innerHTML con datos de la URL): sin riesgo XSS
-          var host = document.getElementById('onboarding');
-          host.textContent = '';
-          // Fondo marfil: el form de Tally usa texto oscuro (transparentBackground=1),
-          // sin esto sería invisible sobre la tarjeta azul marino.
-          host.style.background = '#F7F3EA';
-          host.style.borderRadius = '14px';
-          host.style.padding = '22px 18px';
-          host.style.textAlign = 'left';
-          var frame = document.createElement('iframe');
-          frame.setAttribute('data-tally-src', src);
-          frame.setAttribute('loading', 'lazy');
-          frame.setAttribute('width', '100%');
-          frame.setAttribute('height', '500');
-          frame.setAttribute('frameborder', '0');
-          frame.setAttribute('title', 'Onboarding JobButler');
-          frame.style.colorScheme = 'light'; // evita el mismatch dark/light de Chrome
-          frame.style.borderRadius = '8px';
-          host.appendChild(frame);
-          var s = document.createElement('script');
-          s.src = 'https://tally.so/widgets/embed.js';
-          document.body.appendChild(s);
-        })();
-      </script>
-      <!-- TALLY-FORM-EMBED-END -->
+    <h2>Último paso: cuéntanos qué buscas</h2>
+    <p class="sub">Unos 10 minutos: qué puesto buscas, dónde, tu salario mínimo y tu CV actual.</p>
 
-      <p class="contacto">¿Dudas? Escríbenos a <a href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a></p>
+    <!-- TALLY-FORM-EMBED-START -->
+    <!-- Cuestionario de onboarding. Para activarlo (ver docs/guia-tally-onboarding.md):
+         reemplaza el valor 'TALLY_FORM_ID' de la línea `var FORM_ID` por el id real del form
+         de Tally (el <ID> de https://tally.so/r/<ID>). Eso es TODO el cambio.
+         El script inyecta ?session_id= (que Stripe deja en la URL) como campo oculto para
+         amarrar cada respuesta con su pago. Mientras siga en 'TALLY_FORM_ID', se muestra el
+         aviso interino de "te lo enviamos por correo" y no se carga ningún iframe. -->
+    <div id="onboarding">
+      <p id="tally-fallback" class="contacto">
+        Estamos preparando tu cuestionario: <b>te lo enviamos por correo en las próximas horas</b>.
+      </p>
     </div>
+    <script>
+      (function () {
+        var FORM_ID = 'gDr8YO'; // Onboarding — Membresía JobButler (tally.so/r/gDr8YO)
+        if (FORM_ID === 'TALLY_FORM_ID') return; // aún en placeholder: se deja el aviso por correo
+        var sid = new URLSearchParams(window.location.search).get('session_id') || '';
+        if (sid.indexOf('cs_') !== 0) sid = ''; // solo ids reales de Stripe Checkout (cs_...)
+        // Sin transparentBackground: el form pinta su fondo blanco siempre.
+        // (Con transparencia, Chrome bloquea iframes claros sobre página oscura
+        // por mismatch de color-scheme y pinta un fondo opaco — form invisible.)
+        var src = 'https://tally.so/embed/' + FORM_ID +
+          '?alignLeft=1&hideTitle=1&dynamicHeight=1' +
+          (sid ? '&session_id=' + encodeURIComponent(sid) : '');
+        // createElement + setAttribute (nunca innerHTML con datos de la URL): sin riesgo XSS
+        var host = document.getElementById('onboarding');
+        host.textContent = '';
+        // La página ya es marfil: el iframe va directo sobre ella, sin caja que lo envuelva.
+        var frame = document.createElement('iframe');
+        frame.setAttribute('data-tally-src', src);
+        frame.setAttribute('loading', 'lazy');
+        frame.setAttribute('width', '100%');
+        frame.setAttribute('height', '500');
+        frame.setAttribute('frameborder', '0');
+        frame.setAttribute('title', 'Onboarding JobButler');
+        frame.style.colorScheme = 'light'; // evita el mismatch dark/light de Chrome
+        host.appendChild(frame);
+        var s = document.createElement('script');
+        s.src = 'https://tally.so/widgets/embed.js';
+        document.body.appendChild(s);
+      })();
+    </script>
+    <!-- TALLY-FORM-EMBED-END -->
+
+    <h2>Qué sigue</h2>
+    <ol class="pasos">
+      <li><b>Revisa tu correo.</b> Te llega el recibo de Stripe y la confirmación de tu alta.</li>
+      <li><b>Atento a WhatsApp.</b> Ahí te mandamos tu acceso al portal.</li>
+      <li><b>Tu primera charola, en 48 horas.</b> Vacantes elegidas para tu perfil, con tu CV ajustado y mensajes listos. Después, una cada semana.</li>
+    </ol>
+
+    <p class="contacto">¿Dudas? Escríbenos a <a href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a></p>
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>Hecho en México 🇲🇽 · JobButler © 2026 · <a href="/">jobbutler.com.mx</a> · <a href="/privacidad">Aviso de privacidad</a></p>
-  </div>
-</footer>
+<footer class="blogfoot"><div class="wrap"><a class="brand" href="/"><svg width="26" height="16" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/><path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/><rect x="16" y="8" width="8" height="8" rx="2"/></svg><span>JobButler</span></a><p>Hecho en México · JobButler © 2026 · <a href="/">jobbutler.com.mx</a> · <a href="/privacidad">Aviso de privacidad</a></p></div></footer>
 
 </body>
 </html>

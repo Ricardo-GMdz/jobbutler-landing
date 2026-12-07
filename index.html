@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JobButler — Tu mayordomo de búsqueda de empleo</title>
-<meta name="description" content="Servicio de búsqueda de empleo en México: cada lunes, vacantes para tu perfil, CV optimizado para ATS y mensajes listos. Membresía $249 MXN/mes.">
+<meta name="description" content="Servicio de búsqueda de empleo en México: cada semana, hasta 15 vacantes para tu perfil, CV optimizado para ATS y mensajes listos. $249 MXN al mes.">
 <meta property="og:title" content="JobButler — Tu mayordomo de búsqueda de empleo">
-<meta property="og:description" content="Cada lunes: vacantes rankeadas para tu perfil, CV optimizado y mensajes listos. Primera lista en 48 horas.">
+<meta property="og:description" content="Cada semana: vacantes para tu perfil, CV optimizado y mensajes listos. Primera charola en 48 horas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jobbutler.com.mx/">
 <meta property="og:site_name" content="JobButler">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="JobButler — tu mayordomo de búsqueda de empleo. jobbutler.com.mx · $249 MXN al mes.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JobButler — Tu mayordomo de búsqueda de empleo">
-<meta name="twitter:description" content="Cada lunes: vacantes rankeadas para tu perfil, CV optimizado y mensajes listos. Primera lista en 48 horas.">
+<meta name="twitter:description" content="Cada semana: vacantes para tu perfil, CV optimizado y mensajes listos. Primera charola en 48 horas.">
 <meta name="twitter:image" content="https://jobbutler.com.mx/og-image.png">
 <link rel="canonical" href="https://jobbutler.com.mx/">
 <meta name="theme-color" content="#16233B">
@@ -160,6 +160,8 @@
   /* Alto mínimo táctil de WCAG 2.2 (24 px); el botón del menú ya lo supera. */
   .nav-links a:not(.btn){display:inline-flex;align-items:center;min-height:24px}
   .nav-links a:hover{color:var(--marfil)}
+  /* Solo en móvil: «Entrar» y el botón del menú. En escritorio manda «Acceso clientes». */
+  .nav-entrar,.nav-toggle{display:none}
 
   /* ---------- Hero ---------- */
   .hero{
@@ -197,6 +199,16 @@
   .hero .lead{font-size:1.1875rem;line-height:1.5;color:var(--marfil);max-width:520px}
   .hero-acciones{display:flex;flex-wrap:wrap;gap:14px}
   .hero-nota{font-size:.875rem;line-height:1.5;color:var(--niebla);max-width:520px}
+  .hero-link{
+    align-self:flex-start;display:inline-flex;align-items:center;min-height:24px;
+    color:var(--marfil);font-size:1rem;line-height:1.4;
+    text-decoration:underline;text-decoration-color:var(--oro);text-underline-offset:4px;
+  }
+  .hero-link:hover{color:var(--oro-palido)}
+  /* Cada tramo del eyebrow va entero: si no cabe, salta al punto medio y no deja
+     una palabra huérfana. */
+  .eyebrow-txt{text-wrap:balance}
+  .eyebrow .nw{white-space:nowrap}
   /* Control de pausa del video de fondo (WCAG 2.2.2). Se inyecta junto al video,
      nunca se oculta mientras el video existe y mide 44x44 px. */
   .hero-video-btn{
@@ -271,6 +283,9 @@
   }
   .tick{color:var(--oro-tinta);font-weight:700}
 
+  /* ---------- CTA intermedio (lleva a #precio) ---------- */
+  .cta-intermedio{display:flex;justify-content:center;margin-top:clamp(40px,5vw,56px)}
+
   /* ---------- Rejilla de tarjetas ---------- */
   .rejilla{
     display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;
@@ -302,6 +317,22 @@
   /* h3 desde A2: se replica el aspecto sans/700 del diseño sobre el h3 heredado. */
   .paso .titulo{font-family:var(--sans);font-size:1.125rem;font-weight:700;color:var(--marfil);text-wrap:wrap}
   .paso p:last-child{font-size:1rem;line-height:1.55;color:var(--niebla)}
+
+  /* ---------- Quién está detrás ---------- */
+  .quien{
+    max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;
+    justify-content:center;gap:clamp(28px,5vw,56px);
+  }
+  .quien-foto{flex:none}
+  .quien-foto img{
+    display:block;width:200px;height:200px;border-radius:50%;object-fit:cover;
+    border:1px solid var(--borde-oro);background:var(--marfil);
+  }
+  .quien-texto{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+  .quien-texto .eyebrow{margin-bottom:8px}
+  .quien-lugar{font-size:.875rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+  .quien-frase{font-family:var(--serif);font-size:clamp(1.375rem,2.4vw,1.625rem);line-height:1.3;color:var(--tinta-texto);margin-top:6px}
+  .quien-mas{font-size:1.0625rem;line-height:1.55;color:var(--gris)}
 
   /* ---------- Precio ---------- */
   .precio-wrap{max-width:1040px;margin:0 auto;padding:0 24px}
@@ -341,9 +372,9 @@
   .faq-item p{padding:0 0 20px;font-size:1rem;line-height:1.6;color:var(--gris);max-width:68ch}
 
   /* ---------- Cierre ---------- */
-  .cierre{position:relative;isolation:isolate;padding:clamp(96px,12vw,144px) 24px;text-align:center}
-  .cierre img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-  .cierre .velo{position:absolute;inset:0;z-index:-1;background:rgba(22,35,59,.86)}
+  /* Degradado de marca, sin foto: el velo al 86 % sobre la foto clara daba un pizarra
+     (~#374152) fuera de la paleta. */
+  .cierre{background:var(--grad-marca);padding:clamp(96px,12vw,144px) 24px;text-align:center}
   .cierre-inner{max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px}
   .cierre h2{font-size:clamp(2rem,4vw,3rem);line-height:1.08;color:var(--marfil);text-wrap:pretty}
   /* :not(.eyebrow) — el eyebrow del cierre también es un <p> y .cierre p le ganaba
@@ -379,12 +410,36 @@
      Responsive — único breakpoint del diseño: 860px
      ============================================================ */
   @media (max-width:860px){
+    .nav{padding:0 16px}
+    .nav-right{gap:8px}
+    .nav-entrar{
+      display:inline-flex;align-items:center;min-height:44px;padding:0 8px;
+      color:var(--marfil);text-decoration:none;font-size:.9375rem;font-weight:500;
+    }
+    .nav-entrar:hover{color:var(--oro-palido)}
+    .btn--nav{display:inline-flex;align-items:center;min-height:44px;padding:0 18px}
+    /* Sin JS el botón no haría nada: solo aparece si el script puede abrir el menú. */
+    .js .nav-toggle{
+      display:inline-flex;align-items:center;justify-content:center;flex:none;
+      width:44px;height:44px;padding:0;border:1px solid var(--borde-btn);border-radius:999px;
+      background:none;color:var(--marfil);cursor:pointer;
+    }
+    .js .nav-toggle[aria-expanded="true"]{border-color:var(--oro);color:var(--oro-palido)}
     .nav-links{display:none}
-    .hero-media{position:relative;inset:auto;z-index:auto;order:2;aspect-ratio:16/9;width:100%}
+    .nav-links.abierto{
+      display:flex;flex-direction:column;align-items:stretch;gap:0;
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--tinta);border-bottom:1px solid var(--borde-oscuro);padding:8px 16px 16px;
+    }
+    .nav-links.abierto a:not(.btn){min-height:48px;padding:0 8px;font-size:1.0625rem;color:var(--marfil)}
+    .nav-links .nav-solo-escritorio{display:none !important}
+    /* La charola (foto) va primero: en 390 px se ve en el primer pantallazo. */
+    .hero-media{position:relative;inset:auto;z-index:auto;order:1;aspect-ratio:16/10;width:100%}
+    .hero-media img{object-position:85% 75%}
     .hero-scrim{display:none}
     .hero-inner{
-      order:1;height:auto;max-height:none;min-height:0;
-      padding:64px 24px 48px;align-items:flex-start;
+      order:2;height:auto;max-height:none;min-height:0;
+      padding:32px 24px 48px;align-items:flex-start;
     }
     .hero-copy{gap:20px;max-width:none}
     .hero .eyebrow{font-size:.71875rem;letter-spacing:.18em;gap:10px}
@@ -393,6 +448,10 @@
     .hero .lead{font-size:1.0625rem}
     .hero-acciones{flex-direction:column;align-items:stretch;gap:12px}
     .hero-acciones .btn{text-align:center}
+    .hero .eyebrow::before{display:none}
+    /* Dos líneas fijas: con la fuente de respaldo el eyebrow partía y con Alegreya no,
+       y ese salto movía el H1 (CLS 0.15 en Lighthouse móvil). */
+    .hero .eyebrow .nw{display:block}
     .tray-card{max-width:none}
     .hero-video-btn{right:12px;bottom:12px}
   }
@@ -418,6 +477,11 @@
       "email": "hola@jobbutler.com.mx",
       "logo": "https://jobbutler.com.mx/og-image.png",
       "description": "Servicio de membresía de búsqueda de empleo en México.",
+      "founder": {
+        "@type": "Person",
+        "name": "Ricardo Mendoza",
+        "address": { "@type": "PostalAddress", "addressLocality": "Guadalajara", "addressCountry": "MX" }
+      },
       "areaServed": { "@type": "Country", "name": "México" },
       "sameAs": [
         "https://www.instagram.com/jobbutler.mx/",
@@ -430,7 +494,7 @@
       "serviceType": "Búsqueda de empleo asistida",
       "provider": { "@id": "https://jobbutler.com.mx/#organization" },
       "areaServed": { "@type": "Country", "name": "México" },
-      "description": "Cada lunes: vacantes seleccionadas y rankeadas para tu perfil, CV optimizado para filtros ATS y mensajes listos para enviar.",
+      "description": "Cada semana: hasta 15 vacantes seleccionadas para tu perfil, CV optimizado para filtros ATS y mensajes listos para enviar.",
       "offers": {
         "@type": "Offer",
         "price": "249",
@@ -444,14 +508,19 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"¿JobButler es una bolsa de trabajo?","acceptedAnswer":{"@type":"Answer","text":"No. Las bolsas de trabajo te dan un buscador y el trabajo lo haces tú. JobButler es un servicio hecho-por-ti: buscamos, filtramos y rankeamos las vacantes contra tu perfil, optimizamos tu CV para cada una y redactamos tus mensajes de contacto. Tú decides a cuáles postularte."}},
+{"@type":"Question","name":"¿JobButler es una bolsa de trabajo?","acceptedAnswer":{"@type":"Answer","text":"No. Las bolsas de trabajo te dan un buscador y el trabajo lo haces tú. JobButler es un servicio hecho-por-ti: buscamos y filtramos las vacantes contra tu perfil, ajustamos tu CV para las mejores y redactamos tus mensajes de contacto. Tú decides a cuáles postularte."}},
+{"@type":"Question","name":"¿Cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"$249 MXN al mes. Incluye tu charola de cada semana, tu portal con el historial de tu búsqueda y soporte directo por WhatsApp. Sin plazo forzoso."}},
+{"@type":"Question","name":"¿Cuántas vacantes recibo?","acceptedAnswer":{"@type":"Answer","text":"Hasta 15 vacantes a la semana, filtradas por tu sueldo, tu ciudad y tu modalidad. El número cambia según lo que se publique esa semana, porque solo entran las que encajan con tu perfil."}},
+{"@type":"Question","name":"¿Qué recibo exactamente cada semana?","acceptedAnswer":{"@type":"Answer","text":"Tu charola semanal: vacantes reales ordenadas por compatibilidad con tu perfil y filtradas por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos."}},
 {"@type":"Question","name":"¿Inventan datos en mi CV?","acceptedAnswer":{"@type":"Answer","text":"Jamás. Es nuestra regla más estricta: optimizamos formato, palabras clave y orden para que tu CV pase los filtros ATS, pero cada dato sale de tu experiencia real. Nada inventado, nada exagerado."}},
-{"@type":"Question","name":"¿Qué recibo exactamente cada lunes?","acceptedAnswer":{"@type":"Answer","text":"Tu charola semanal: vacantes reales rankeadas con puntaje de compatibilidad, el top filtrado por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos."}},
+{"@type":"Question","name":"¿Ustedes postulan por mí?","acceptedAnswer":{"@type":"Answer","text":"No. Tú eliges a qué vacantes postularte y tú envías cada postulación, con el CV y el mensaje que te dejamos preparados. Así cada envío sale con tu nombre y con tu decisión."}},
+{"@type":"Question","name":"¿Garantizan que consiga empleo?","acceptedAnswer":{"@type":"Answer","text":"No. La decisión de contratar es de cada empresa y nadie puede prometerla con honestidad. Lo que sí hacemos cada semana es poner frente a ti vacantes reales que encajan con tu perfil, con tu CV ajustado y el mensaje ya escrito, para que postularte te cueste minutos y no noches."}},
+{"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"Con tarjeta, en la página de pago de Stripe. El cargo es mensual y Stripe te manda el recibo a tu correo."}},
 {"@type":"Question","name":"¿Qué pasa justo después de pagar?","acceptedAnswer":{"@type":"Answer","text":"Llenas un formulario de perfil (unos minutos): puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera charola, que llega en máximo 48 horas."}},
 {"@type":"Question","name":"¿Cómo me entregan todo?","acceptedAnswer":{"@type":"Answer","text":"En tu portal personal, con el historial completo de tu búsqueda, y con soporte directo por WhatsApp para ajustar filtros o resolver dudas en el camino."}},
 {"@type":"Question","name":"¿Y si consigo empleo o ya no lo necesito?","acceptedAnswer":{"@type":"Answer","text":"Cancelas cuando quieras, sin plazos forzosos ni penalizaciones: basta un mensaje y no se te vuelve a cobrar. Que canceles porque ya firmaste es el mejor final posible del servicio."}},
 {"@type":"Question","name":"¿Sirve para mi ciudad o mi industria?","acceptedAnswer":{"@type":"Answer","text":"Trabajamos con profesionistas en todo México y filtramos por tu ciudad (o remoto), salario y tipo de rol. Si tu área es muy de nicho, escríbenos antes de unirte y te decimos con honestidad si podemos servirte bien."}},
-{"@type":"Question","name":"¿Quién ve mis datos y mi CV?","acceptedAnswer":{"@type":"Answer","text":"Solo el equipo que prepara tu entrega semanal. Tu perfil se usa únicamente para buscar y rankear vacantes para ti; nunca lo compartimos ni lo vendemos. Los detalles están en nuestro aviso de privacidad."}}
+{"@type":"Question","name":"¿Quién ve mis datos y mi CV?","acceptedAnswer":{"@type":"Answer","text":"Solo quien prepara tu charola semanal. Tu perfil se usa únicamente para buscar y ordenar vacantes para ti; nunca lo compartimos ni lo vendemos. Los detalles están en nuestro aviso de privacidad."}}
 ]}
 </script>
 
@@ -527,12 +596,19 @@
       <span>JobButler</span>
     </a>
     <div class="nav-right">
-      <div class="nav-links">
+      <a class="nav-entrar" href="https://app.jobbutler.com.mx/login">Entrar</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principal">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="currentColor" aria-hidden="true" focusable="false">
+          <rect y="0" width="20" height="2" rx="1"/><rect y="6" width="20" height="2" rx="1"/><rect y="12" width="20" height="2" rx="1"/>
+        </svg>
+        <span class="sr-only">Menú</span>
+      </button>
+      <div class="nav-links" id="menu-principal">
         <a href="/blog/">Blog</a>
         <a href="/checklist">Analizador ATS</a>
-        <a href="https://app.jobbutler.com.mx">Acceso clientes</a>
+        <a class="nav-solo-escritorio" href="https://app.jobbutler.com.mx">Acceso clientes</a>
       </div>
-      <a class="btn btn--nav" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Únete</a>
+      <a class="btn btn--nav" href="#precio">Únete</a>
     </div>
   </nav>
 </header>
@@ -560,14 +636,14 @@
 
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">Membresía de búsqueda de empleo · México</p>
-        <h1>Tu <span class="oro">mayordomo</span> de búsqueda de empleo.</h1>
-        <p class="lead">Deja de perseguir vacantes. Cada lunes te servimos las mejores oportunidades para tu perfil, con tu CV optimizado y mensajes listos para enviar.</p>
+        <p class="eyebrow"><span class="eyebrow-txt"><span class="nw">Servicio de búsqueda de empleo ·</span> <span class="nw">$249 MXN al mes</span></span></p>
+        <h1>Cada semana, tu búsqueda de empleo <span class="oro">ya hecha.</span></h1>
+        <p class="lead">Vacantes reales filtradas por tu sueldo, tu ciudad y tu modalidad, tu CV ajustado para las mejores y el mensaje al reclutador ya escrito. Lo prepara una persona, con ayuda de IA. Tú eliges a cuáles postularte.</p>
         <div class="hero-acciones">
-          <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Quiero mi primera lista</a>
-          <a class="btn btn--fantasma" href="/checklist">Analiza tu CV gratis →</a>
+          <a class="btn btn--oro" href="#precio">Quiero mi primera charola</a>
         </div>
-        <p class="hero-nota">Tu primera charola llega en máximo 48 horas. Sin plazos forzosos: cancela cuando quieras.</p>
+        <p class="hero-nota">Sin plazo forzoso · Cancelas cuando quieras</p>
+        <a class="hero-link" href="/checklist">¿Primero quieres saber cómo está tu CV? Analízalo gratis</a>
       </div>
     </div>
   </section>
@@ -592,9 +668,9 @@
       <div class="duo" data-rv>
 
         <div>
-          <p class="eyebrow">La charola del lunes</p>
-          <h2 id="h2-solucion">Cada lunes, servido.</h2>
-          <p class="sub">Un equipo de personas + IA trabaja tu búsqueda toda la semana. Tú solo revisas tu charola y decides a cuáles postularte.</p>
+          <p class="eyebrow">La charola de la semana</p>
+          <h2 id="h2-solucion">Cada semana, servido.</h2>
+          <p class="sub">Una persona, con ayuda de IA, trabaja tu búsqueda toda la semana. Tú solo revisas tu charola y decides a cuáles postularte.</p>
 
           <ul class="beneficios">
             <li class="beneficio">
@@ -603,7 +679,7 @@
                 <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
                 <rect x="16" y="8" width="8" height="8" rx="2"/>
               </svg>
-              <span><strong>Tiempo recuperado</strong> — Nosotros buscamos, filtramos y rankeamos. Tú revisas tu charola en minutos, no en noches.</span>
+              <span><strong>Tiempo recuperado</strong> — Nosotros buscamos y filtramos por ti. Tú revisas tu charola en minutos, no en noches.</span>
             </li>
             <li class="beneficio">
               <svg width="20" height="12" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
@@ -611,7 +687,7 @@
                 <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
                 <rect x="16" y="8" width="8" height="8" rx="2"/>
               </svg>
-              <span><strong>Avance visible cada semana</strong> — Cada lunes hay evidencia tangible: vacantes nuevas, CV listo, mensajes listos.</span>
+              <span><strong>Avance visible cada semana</strong> — En tu charola de cada semana hay vacantes nuevas, tu CV listo y tus mensajes listos.</span>
             </li>
             <li class="beneficio">
               <svg width="20" height="12" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
@@ -653,6 +729,9 @@
         </div>
 
       </div>
+      <div class="cta-intermedio">
+        <a class="btn btn--oro" href="#precio">Quiero una charola así</a>
+      </div>
     </div>
   </section>
 
@@ -674,7 +753,7 @@
             <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
             <rect x="16" y="8" width="8" height="8" rx="2"/>
           </svg>
-          <p class="titulo">Vacantes reales, rankeadas</p>
+          <p class="titulo">Vacantes reales, ordenadas</p>
           <p>Con puntaje de compatibilidad del 1 al 10, calculado contra tu perfil real.</p>
         </div>
         <div class="card">
@@ -738,15 +817,42 @@
         <li class="paso">
           <span class="num" aria-hidden="true">2</span>
           <h3 class="titulo">Recibe tu primera charola</h3>
-          <p>En máximo 48 horas tienes tu primera entrega: vacantes reales, rankeadas y filtradas para ti.</p>
+          <p>En máximo 48 horas tienes tu primera entrega: vacantes reales, ordenadas y filtradas para ti.</p>
         </li>
         <li class="paso">
           <span class="num" aria-hidden="true">3</span>
-          <h3 class="titulo">Cada lunes, tu charola</h3>
+          <h3 class="titulo">Cada semana, tu charola</h3>
           <p>Tu portal personal se actualiza cada semana con vacantes frescas, tu CV y tus mensajes. Tú aplicas y avanzas.</p>
         </li>
       </ol>
 
+      <div class="cta-intermedio">
+        <a class="btn btn--oro" href="#precio">Ver el precio: $249 MXN al mes</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       QUIÉN ESTÁ DETRÁS
+       ============================================================ -->
+  <section class="sec sec--lino" id="quien" aria-labelledby="h2-quien">
+    <div class="wrap">
+      <div class="quien" data-rv>
+        <picture class="quien-foto">
+          <source type="image/avif" srcset="fundador-200.avif 200w, fundador-400.avif 400w" sizes="200px">
+          <source type="image/webp" srcset="fundador-200.webp 200w, fundador-400.webp 400w" sizes="200px">
+          <img src="fundador-400.webp" width="200" height="200" loading="lazy" decoding="async"
+               alt="Retrato de Ricardo Mendoza, con lentes y camisa polo negra, en una oficina">
+        </picture>
+        <div class="quien-texto">
+          <p class="eyebrow">Quién está detrás</p>
+          <h2 id="h2-quien">Ricardo Mendoza</h2>
+          <p class="quien-lugar">Guadalajara</p>
+          <p class="quien-frase">Yo preparo cada charola, con ayuda de IA.</p>
+          <p class="quien-mas">Reviso tus vacantes y tu CV antes de publicarlos en tu portal.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -769,8 +875,9 @@
 
         <div>
           <ul class="incluye">
-            <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Charola completa cada lunes: vacantes, CV y mensajes</li>
-            <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Portal personal con el historial de tu búsqueda</li>
+            <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Cada semana, hasta 15 vacantes reales para tu perfil</li>
+            <li><span class="tick" aria-hidden="true">✓</span>&nbsp; En cada charola, tu CV ajustado y los mensajes al reclutador</li>
+            <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Portal personal con el historial de tus charolas</li>
             <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Soporte directo por WhatsApp</li>
             <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Sin plazos forzosos: cancela cuando quieras</li>
           </ul>
@@ -796,15 +903,35 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary><span>¿JobButler es una bolsa de trabajo?</span><span class="fx" aria-hidden="true">+</span></summary>
-            <p>No. Las bolsas de trabajo te dan un buscador y el trabajo lo haces tú. JobButler es un servicio hecho-por-ti: buscamos, filtramos y rankeamos las vacantes contra tu perfil, optimizamos tu CV para cada una y redactamos tus mensajes de contacto. Tú decides a cuáles postularte.</p>
+            <p>No. Las bolsas de trabajo te dan un buscador y el trabajo lo haces tú. JobButler es un servicio hecho-por-ti: buscamos y filtramos las vacantes contra tu perfil, ajustamos tu CV para las mejores y redactamos tus mensajes de contacto. Tú decides a cuáles postularte.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Cuánto cuesta?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>$249 MXN al mes. Incluye tu charola de cada semana, tu portal con el historial de tu búsqueda y soporte directo por WhatsApp. Sin plazo forzoso.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Cuántas vacantes recibo?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Hasta 15 vacantes a la semana, filtradas por tu sueldo, tu ciudad y tu modalidad. El número cambia según lo que se publique esa semana, porque solo entran las que encajan con tu perfil.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Qué recibo exactamente cada semana?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Tu charola semanal: vacantes reales ordenadas por compatibilidad con tu perfil y filtradas por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos.</p>
           </details>
           <details class="faq-item">
             <summary><span>¿Inventan datos en mi CV?</span><span class="fx" aria-hidden="true">+</span></summary>
             <p>Jamás. Es nuestra regla más estricta: optimizamos formato, palabras clave y orden para que tu CV pase los filtros ATS, pero cada dato sale de tu experiencia real. Nada inventado, nada exagerado.</p>
           </details>
           <details class="faq-item">
-            <summary><span>¿Qué recibo exactamente cada lunes?</span><span class="fx" aria-hidden="true">+</span></summary>
-            <p>Tu charola semanal: vacantes reales rankeadas con puntaje de compatibilidad, el top filtrado por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos.</p>
+            <summary><span>¿Ustedes postulan por mí?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>No. Tú eliges a qué vacantes postularte y tú envías cada postulación, con el CV y el mensaje que te dejamos preparados. Así cada envío sale con tu nombre y con tu decisión.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Garantizan que consiga empleo?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>No. La decisión de contratar es de cada empresa y nadie puede prometerla con honestidad. Lo que sí hacemos cada semana es poner frente a ti vacantes reales que encajan con tu perfil, con tu CV ajustado y el mensaje ya escrito, para que postularte te cueste minutos y no noches.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Cómo pago?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Con tarjeta, en la página de pago de Stripe. El cargo es mensual y Stripe te manda el recibo a tu correo.</p>
           </details>
           <details class="faq-item">
             <summary><span>¿Qué pasa justo después de pagar?</span><span class="fx" aria-hidden="true">+</span></summary>
@@ -824,7 +951,7 @@
           </details>
           <details class="faq-item">
             <summary><span>¿Quién ve mis datos y mi CV?</span><span class="fx" aria-hidden="true">+</span></summary>
-            <p>Solo el equipo que prepara tu entrega semanal. Tu perfil se usa únicamente para buscar y rankear vacantes para ti; nunca lo compartimos ni lo vendemos. Los detalles están en nuestro <a class="link-sutil" href="/privacidad">aviso de privacidad</a>.</p>
+            <p>Solo quien prepara tu charola semanal. Tu perfil se usa únicamente para buscar y ordenar vacantes para ti; nunca lo compartimos ni lo vendemos. Los detalles están en nuestro <a class="link-sutil" href="/privacidad">aviso de privacidad</a>.</p>
           </details>
         </div>
       </div>
@@ -835,20 +962,12 @@
        CIERRE
        ============================================================ -->
   <section class="cierre" aria-labelledby="h2-cierre">
-    <picture>
-      <source type="image/avif" srcset="closing-960.avif 960w, closing-1440.avif 1440w" sizes="100vw">
-      <source type="image/webp" srcset="closing-960.webp 960w, closing-1440.webp 1440w" sizes="100vw">
-      <img src="closing-1440.webp" alt="" aria-hidden="true"
-           width="1440" height="810" loading="lazy" decoding="async">
-    </picture>
-    <div class="velo" aria-hidden="true"></div>
-
     <div class="cierre-inner" data-rv>
-      <p class="eyebrow eyebrow--centro">Tu siguiente lunes</p>
+      <p class="eyebrow eyebrow--centro">Tu siguiente semana</p>
       <h2 id="h2-cierre">Tu primera charola puede estar servida en 48 horas.</h2>
       <p>Únete hoy, cuéntanos qué buscas y deja el trabajo pesado en nuestras manos.</p>
       <div class="cierre-acciones">
-        <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Quiero mi primera lista</a>
+        <a class="btn btn--oro" href="#precio">Quiero mi primera charola</a>
         <a class="btn btn--fantasma" href="/checklist">Analiza tu CV gratis →</a>
       </div>
     </div>
@@ -872,7 +991,7 @@
           </svg>
           <span>JobButler</span>
         </a>
-        <p class="footer-tag">Tu mayordomo de búsqueda de empleo. Servido cada lunes.</p>
+        <p class="footer-tag">Tu mayordomo de búsqueda de empleo. Servido cada semana.</p>
       </div>
 
       <nav class="footer-col" aria-labelledby="foot-explora">
@@ -880,7 +999,7 @@
         <a href="/blog/">Blog</a>
         <a href="/checklist">Analizador ATS gratis</a>
         <a href="https://app.jobbutler.com.mx">Acceso clientes</a>
-        <a href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Únete</a>
+        <a href="#precio">Únete</a>
       </nav>
 
       <div class="footer-col">
@@ -892,14 +1011,14 @@
     </div>
 
     <div class="footer-bar">
-      <p>Hecho en México 🇲🇽 · JobButler © 2026 · Servicio operado por personas + IA</p>
+      <p>Hecho en México 🇲🇽 · JobButler © 2026 · Servicio operado por una persona, con ayuda de IA</p>
       <a href="/privacidad">Aviso de privacidad</a>
     </div>
   </div>
 </footer>
 
 <!-- ============================================================
-     Comportamiento: reveal, acordeón FAQ y video del hero
+     Comportamiento: reveal, acordeón FAQ, menú móvil y video del hero
      ============================================================ -->
 <script>
 (function () {
@@ -930,6 +1049,28 @@
       });
     });
   });
+
+  /* ---- 2b. Menú móvil: botón con aria-expanded; Escape cierra y devuelve el foco ---- */
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = toggle && document.getElementById(toggle.getAttribute('aria-controls'));
+  if (toggle && menu) {
+    var abrirMenu = function (abrir) {
+      toggle.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      menu.classList.toggle('abierto', abrir);
+    };
+    toggle.addEventListener('click', function () {
+      abrirMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        abrirMenu(false);
+        toggle.focus();
+      }
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) abrirMenu(false);
+    });
+  }
 
   /* ---- 3. Video del hero: carga condicional + control de pausa (WCAG 2.2.2) ---- */
   var caja = document.querySelector('.hero-media');

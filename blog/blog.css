@@ -1,35 +1,54 @@
 :root{
-  --tinta:#16233B; --medianoche:#0F1829; --marfil:#F7F3EA;
+  --tinta:#16233B; --medianoche:#0F1829; --marfil:#F7F3EA; --lino:#EEEBE3;
   --oro:#C9A45C; --oro-palido:#E3CD9A; --niebla:#B9C2D4; --tinta-texto:#1C2A44;
   /* Legibles sobre marfil (AA 4.5:1), los mismos valores que index.html */
   --oro-tinta:#8A6A28; --gris:#626A79;
+  --borde-claro:rgba(22,35,59,.14); --borde-oro:rgba(201,164,92,.5);
+  --halo-claro:rgba(247,243,234,.95); --halo-oscuro:rgba(15,24,41,.92);
+  --radio:12px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--marfil);color:var(--tinta-texto);
   font-family:"Alegreya Sans",system-ui,sans-serif;font-size:18px;line-height:1.7;
   -webkit-font-smoothing:antialiased}
-h1,h2,h3,.display{font-family:"Marcellus",serif;font-weight:400;color:var(--tinta);text-wrap:balance}
+h1,h2,h3,.display{font-family:"Marcellus",serif;font-weight:400;color:var(--tinta);text-wrap:balance;line-height:1.2}
 a{color:var(--oro-tinta)}
+/* Foco dual, igual que la home: trazo + halo de contraste opuesto. */
+a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--tinta-texto);outline-offset:3px;box-shadow:0 0 0 8px var(--halo-claro)}
+.blognav :focus-visible,.blogfoot :focus-visible,.cta-box :focus-visible{
+  outline-color:var(--oro);box-shadow:0 0 0 8px var(--halo-oscuro)}
 .wrap{max-width:720px;margin:0 auto;padding:0 24px}
-nav.blognav{background:var(--tinta);padding:18px 0}
-nav.blognav .wrap{display:flex;align-items:center;justify-content:space-between;max-width:1080px}
-nav.blognav a{color:var(--oro-palido);text-decoration:none}
-nav.blognav .brand{font-family:"Marcellus",serif;font-size:1.25rem;color:var(--oro)}
-article{padding:48px 0 24px}
-article h1{font-size:2.1rem;line-height:1.2;margin-bottom:12px}
+
+/* Logo canónico: moño curvo en oro + wordmark en marfil sobre fondo oscuro. */
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:24px;text-decoration:none;color:var(--marfil)}
+.brand svg{flex:none;color:var(--oro)}
+.brand span{font-family:"Marcellus",serif;font-size:1.25rem;letter-spacing:.02em;color:var(--marfil)}
+
+.blognav{background:var(--tinta);padding:18px 0}
+.blognav .wrap{display:flex;align-items:center;justify-content:space-between;max-width:1080px}
+.blognav a{color:var(--oro-palido);text-decoration:none}
+.blognav .brand,.blognav .brand span{color:var(--marfil)}
+
+article,article.wrap{padding-block:48px 24px}
+article h1{font-size:2.1rem;margin-bottom:12px}
 article h2{font-size:1.5rem;margin:36px 0 12px}
 article p{margin:0 0 18px}
 article ul,article ol{margin:0 0 18px 24px}
 article li{margin-bottom:8px}
 .meta{color:var(--gris);font-size:.95rem;margin-bottom:28px}
-.cta-box{background:var(--tinta);color:var(--marfil);border-radius:16px;padding:28px;margin:36px 0;text-align:center}
-.cta-box h3{color:#fff;margin-bottom:8px}
+.cta-box{background:var(--tinta);color:var(--marfil);border-radius:var(--radio);padding:28px;margin:36px 0;text-align:center}
+.cta-box h3{color:var(--marfil);margin-bottom:8px}
 .cta-btn{display:inline-block;background:var(--oro);color:var(--tinta);text-decoration:none;
   font-weight:700;padding:14px 28px;border-radius:999px;margin-top:12px}
-.post-card{display:block;background:#fff;border:1px solid #e7e0cf;border-radius:16px;
-  padding:24px;margin-bottom:20px;text-decoration:none;color:inherit;transition:box-shadow .2s}
-.post-card:hover{box-shadow:0 8px 24px rgba(22,35,59,.12)}
+.cta-btn:hover{background:var(--oro-palido);color:var(--tinta)}
+.post-card{display:block;background:transparent;border:1px solid var(--borde-claro);border-radius:var(--radio);
+  padding:24px;margin-bottom:20px;text-decoration:none;color:inherit;transition:box-shadow .2s,border-color .2s}
+.post-card:hover{border-color:var(--borde-oro);box-shadow:0 8px 24px rgba(22,35,59,.12)}
 .post-card h2{font-size:1.4rem;margin-bottom:6px}
-footer.blogfoot{background:var(--tinta);color:var(--niebla);padding:32px 0;margin-top:48px;text-align:center;font-size:.9rem}
-footer.blogfoot a{color:var(--oro-palido)}
+
+.blogfoot{background:var(--tinta);color:var(--niebla);padding:32px 0;margin-top:48px;text-align:center;font-size:.9rem}
+.blogfoot .wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.blogfoot a{color:var(--oro-palido)}
+.blogfoot .brand,.blogfoot .brand span{color:var(--marfil)}

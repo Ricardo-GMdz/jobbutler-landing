@@ -101,7 +101,7 @@ const KEYWORD_LIST_MAX = 8;
 
 export function ruleKeywords(facts) {
   if (!facts.jobText || !facts.jobText.trim()) {
-    return { estado: 'manual', detalle: 'Pega la descripción de la vacante para medir el match de keywords.' };
+    return { estado: 'manual', detalle: 'Pega la descripción de la vacante para medir la coincidencia de palabras clave.' };
   }
   const keywords = extractKeywords(facts.jobText);
   if (keywords.length === 0) return { estado: 'manual', detalle: 'La vacante pegada no tiene términos analizables.' };
@@ -109,7 +109,7 @@ export function ruleKeywords(facts) {
   const cvTokens = new Set(tokenize(facts.fullText));
   const faltan = keywords.filter((k) => !cvTokens.has(k));
   const cobertura = (keywords.length - faltan.length) / keywords.length;
-  const resumen = `${Math.round(cobertura * 100)}% de ${keywords.length} keywords de la vacante`;
+  const resumen = `${Math.round(cobertura * 100)}% de ${keywords.length} palabras clave de la vacante`;
   if (cobertura >= KEYWORD_PASS_COVERAGE) return { estado: 'pasa', detalle: `Tu CV cubre ${resumen}.` };
   if (cobertura < KEYWORD_FAIL_COVERAGE) {
     return { estado: 'falla', detalle: `Tu CV solo cubre ${resumen}. Faltan: ${faltan.slice(0, KEYWORD_LIST_MAX).join(', ')}.` };
@@ -285,7 +285,7 @@ export function ruleTitle(facts) {
 const CHECKLIST = [
   { id: 1, titulo: 'Una sola columna', consejo: 'Sin tablas, cajas de texto ni columnas múltiples.', needsText: true, run: ruleSingleColumn },
   { id: 2, titulo: 'Encabezados de sección estándar', consejo: 'Usa "Experiencia", "Educación", "Habilidades".', needsText: true, run: ruleSections },
-  { id: 3, titulo: 'Keywords literales del anuncio', consejo: 'Usa los mismos términos de la vacante, no sinónimos.', needsText: true, run: ruleKeywords },
+  { id: 3, titulo: 'Palabras clave literales del anuncio', consejo: 'Usa los mismos términos de la vacante, no sinónimos.', needsText: true, run: ruleKeywords },
   { id: 4, titulo: 'Sin imágenes ni gráficas', consejo: 'El ATS no lee imágenes, íconos ni logos.', needsText: false, run: ruleNoImages },
   { id: 5, titulo: 'Contacto en el cuerpo del CV', consejo: 'No pongas tus datos en el encabezado/pie del documento.', needsText: true, run: ruleContact },
   { id: 6, titulo: 'PDF con texto seleccionable', consejo: 'No exportes tu CV como imagen escaneada.', needsText: false, run: ruleSelectableText },

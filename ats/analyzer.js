@@ -1,6 +1,7 @@
 // Analizador ATS client-side: extracción con pdf.js + orquestación del widget.
 // El PDF del usuario nunca sale del navegador.
 import { evaluateAll, computeScore } from './rules.js';
+import { ctaResultado } from './cta.js';
 
 const PDFJS_VERSION = '4.10.38';
 const PDFJS_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build`;
@@ -120,7 +121,8 @@ export async function extractFacts(file, jobText) {
 
 /* ---------- UI ---------- */
 
-const ICONS = { pasa: '✅', falla: '❌', manual: '👁️' };
+// Etiqueta en texto (no emoji): el color sale de --exito / --error / --aviso.
+const ESTADOS = { pasa: 'Cumple', falla: 'Corrige', manual: 'Revisa tú' };
 
 function track(event, params) {
   try {
@@ -178,8 +180,12 @@ function buildResultsList(results) {
     const li = document.createElement('li');
     li.className = `ats-item ats-${r.estado}`;
     const title = document.createElement('strong');
-    title.textContent = `${ICONS[r.estado]} ${r.id}. ${r.titulo}`;
+    const estado = document.createElement('span');
+    estado.className = 'ats-estado';
+    estado.textContent = ESTADOS[r.estado];
+    title.append(estado, `${r.id}. ${r.titulo}`);
     const detail = document.createElement('span');
+    detail.className = 'ats-detalle';
     detail.textContent = r.estado === 'falla' ? `${r.detalle} Consejo: ${r.consejo}` : r.detalle;
     li.append(title, detail);
     list.appendChild(li);
@@ -187,28 +193,33 @@ function buildResultsList(results) {
   return list;
 }
 
-function buildCtas() {
-  const ctas = document.createElement('div');
-  ctas.className = 'ats-ctas';
-  // Apunta al bloque de descarga de arriba (no directo al PDF): cuando la
-  // descarga quede detrás del form de MailerLite, este CTA queda cubierto solo.
-  const pdf = document.createElement('a');
-  pdf.href = '#descarga';
-  pdf.className = 'cta-btn';
-  pdf.textContent = '📄 Descarga el checklist para corregir estos puntos';
-  const svc = document.createElement('a');
-  svc.href = '/';
-  svc.className = 'ats-cta-svc';
-  svc.textContent = '¿Prefieres que lo hagamos por ti? Conoce JobButler →';
-  ctas.append(pdf, svc);
-  return ctas;
+// Cierre del resultado: el puntaje como argumento para la membresía (/#precio) y,
+// como salida secundaria, el checklist por correo del bloque de abajo.
+function buildCtas(score, totalRules) {
+  const cta = ctaResultado(score, totalRules);
+  const box = document.createElement('div');
+  box.className = 'ats-cta';
+  const titulo = document.createElement('h2');
+  titulo.textContent = cta.titulo;
+  const texto = document.createElement('p');
+  texto.textContent = cta.texto;
+  const boton = document.createElement('a');
+  boton.href = cta.href;
+  boton.className = 'cta-btn';
+  boton.textContent = cta.boton;
+  const correo = document.createElement('a');
+  correo.href = '#descarga';
+  correo.className = 'ats-cta-sec';
+  correo.textContent = '¿Prefieres corregirlo tú? Recibe el checklist en tu correo';
+  box.append(titulo, texto, boton, document.createElement('br'), correo);
+  return box;
 }
 
 function renderResults(score, results) {
   const el = resetPanel();
   el.appendChild(buildScoreHead(score, results.length));
   el.appendChild(buildResultsList(results));
-  el.appendChild(buildCtas());
+  el.appendChild(buildCtas(score, results.length));
 }
 
 async function analyze(file) {
