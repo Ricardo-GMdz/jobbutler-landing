@@ -380,6 +380,8 @@
   .incluye{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
   .incluye li{font-size:var(--t-body);line-height:var(--lh-body);color:var(--tinta-texto)}
   .fine{font-size:var(--t-small);line-height:1.5;color:var(--texto-suave);margin-top:16px}
+  /* El cupón es información, no un control: ya viaja prellenado en el enlace de Stripe. */
+  .cupon{font-weight:700;letter-spacing:.08em;color:var(--tinta-texto)}
 
   /* ---------- FAQ ---------- */
   .faq-wrap{max-width:800px;margin:0 auto;padding:0 24px}
@@ -924,7 +926,8 @@
             <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Soporte directo por WhatsApp</li>
             <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Sin plazos forzosos: cancela cuando quieras</li>
           </ul>
-          <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Empieza hoy — $249 MXN/mes</a>
+          <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02?prefilled_promo_code=BUTLER100">Empieza hoy — $249 MXN/mes</a>
+          <p class="fine">El cupón <span class="cupon">BUTLER100</span> ya va aplicado al pagar: tu primer mes cuesta $149 en vez de $249.</p>
           <p class="fine"><a class="link-sutil" href="https://wa.me/528120788939?text=Hola%2C%20tengo%20una%20duda%20sobre%20JobButler%20antes%20de%20suscribirme" target="_blank" rel="noopener noreferrer" data-wa="precio">¿Dudas? Escríbenos por WhatsApp</a> o a <a class="link-sutil" href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a>.</p>
         </div>
       </div>
