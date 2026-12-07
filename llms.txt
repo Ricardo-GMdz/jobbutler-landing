@@ -1,0 +1,23 @@
+# JobButler
+
+> JobButler es un servicio de búsqueda de empleo en México: cada semana entrega a cada cliente hasta 15 vacantes reales para su perfil, su CV ajustado para las mejores y el mensaje al reclutador ya escrito. Cuesta $249 MXN al mes.
+
+- Lo prepara una persona, Ricardo Mendoza (Guadalajara), con ayuda de IA.
+- No es una bolsa de trabajo ni un coach: el cliente recibe el trabajo hecho y decide a qué vacantes postularse. JobButler no postula por el cliente.
+- Las vacantes se filtran por salario mínimo, ciudad y modalidad (remoto, híbrido o presencial) y se ordenan por compatibilidad del 1 al 10.
+- El CV se optimiza para filtros ATS con la experiencia real del cliente: no se inventan datos.
+- Cadencia: una entrega por semana, sin día fijo. Se ve en un portal personal con el historial de entregas, con soporte por WhatsApp.
+- Precio: $249 MXN al mes, cobro mensual con tarjeta vía Stripe. Sin plazo forzoso; se cancela cuando se quiera.
+- Para quién: profesionistas en México que buscan empleo o cambio de trabajo y no tienen tiempo de buscar.
+- No garantiza un empleo: la decisión de contratar es de cada empresa.
+
+## Páginas clave
+
+- [Inicio](https://jobbutler.com.mx/): qué es el servicio, qué incluye, precio y preguntas frecuentes.
+- [Analizador de CV para ATS](https://jobbutler.com.mx/checklist): herramienta gratuita que revisa un CV en el navegador.
+- [Blog](https://jobbutler.com.mx/blog/): guías sobre CV y filtros ATS, LinkedIn, referidos y vacantes fantasma.
+- [Aviso de privacidad](https://jobbutler.com.mx/privacidad)
+
+## Contacto
+
+- Correo: hola@jobbutler.com.mx

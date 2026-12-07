@@ -15,43 +15,40 @@
 <meta property="og:image" content="https://jobbutler.com.mx/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316233B'/%3E%3Cg fill='%23C9A45C' transform='translate(12,20)'%3E%3Cpath d='M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z'/%3E%3Cpath d='M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z'/%3E%3Crect x='16' y='8' width='8' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/marca.css">
 <link rel="stylesheet" href="/blog/blog.css">
 <style>
-/* Analizador ATS y formulario de correo. Paleta y radios desde blog.css (los de la home).
-   Estados con contraste medido sobre marfil #F7F3EA: --exito 5.77:1, --aviso 5.34:1, --error 6.24:1. */
-:root{--exito:#2F6B3B;--aviso:#8A5A10;--error:#A1342A}
+/* Analizador ATS y formulario de correo. Tokens (paleta, estados --exito/--aviso/--error,
+   radios y fuentes) desde /marca.css; componentes del blog desde blog.css. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .icono{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #analizador{text-align:center;padding-block:40px 48px}
 #analizador h1{font-size:clamp(2rem,5vw,2.6rem);margin-bottom:12px}
 #analizador .lead{font-size:1.1rem;max-width:34em;margin:0 auto}
-#ats-drop{border:2px dashed var(--oro);border-radius:var(--radio);padding:24px 20px;margin:24px 0 10px;background:var(--lino);transition:background .15s}
+#ats-drop{border:2px dashed var(--oro);border-radius:var(--r-md);padding:24px 20px;margin:24px 0 10px;background:var(--lino);transition:background .15s}
 #ats-drop.ats-over{background:var(--oro-palido)}
-#ats-btn{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:var(--marfil);font:inherit;font-weight:700;font-size:1.05rem;padding:13px 28px;border-radius:999px;border:0;cursor:pointer}
+#ats-btn{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:var(--marfil);font:inherit;font-weight:700;font-size:1.05rem;padding:13px 28px;border-radius:var(--r-pill);border:0;cursor:pointer}
 #ats-btn:hover{background:var(--medianoche)}
-#ats-drop p{margin:8px 0 0;color:var(--gris);font-size:.95rem}
-.ats-privacy{color:var(--gris);font-size:.95rem}
+#ats-drop p{margin:8px 0 0;color:var(--texto-suave);font-size:var(--t-small)}
+.ats-privacy{color:var(--texto-suave);font-size:var(--t-small)}
 .ats-privacy .icono{vertical-align:-.15em;margin-right:6px}
 #analizador details{margin:14px 0 0;text-align:left}
 #analizador summary{cursor:pointer;color:var(--tinta);font-weight:500;min-height:24px}
-#ats-job{width:100%;min-height:110px;margin-top:8px;padding:10px 12px;border:1px solid var(--borde-claro);border-radius:var(--radio);background:var(--marfil);color:var(--tinta-texto);font:inherit}
+#ats-job{width:100%;min-height:110px;margin-top:8px;padding:10px 12px;border:1px solid var(--borde-claro);border-radius:var(--r-md);background:var(--marfil);color:var(--tinta-texto);font:inherit}
 #ats-result{margin-top:24px;text-align:left}
-.ats-status{text-align:center;color:var(--gris)}
+.ats-status{text-align:center;color:var(--texto-suave)}
 .ats-error{text-align:center;color:var(--error);font-weight:500}
 .ats-score{text-align:center;margin-bottom:14px}
-.ats-pct{font-family:"Marcellus",serif;font-size:3.2rem;line-height:1.1}
+.ats-pct{font-family:var(--serif);font-size:3.2rem;line-height:1.1}
 .ats-ok{color:var(--exito)}.ats-warn{color:var(--aviso)}.ats-bad{color:var(--error)}
-.ats-caption{color:var(--gris);margin:2px 0 0}
+.ats-caption{color:var(--texto-suave);margin:2px 0 0}
 .ats-list{list-style:none;padding:0;margin:0}
 .ats-item{padding:12px 4px;border-bottom:1px solid var(--borde-claro)}
 .ats-item strong{display:block;color:var(--tinta)}
-.ats-detalle{color:var(--gris);font-size:.95rem}
+.ats-detalle{color:var(--texto-suave);font-size:var(--t-small)}
 .ats-estado{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 .ats-pasa .ats-estado{color:var(--exito)}.ats-falla .ats-estado{color:var(--error)}.ats-manual .ats-estado{color:var(--aviso)}
-.ats-cta{background:var(--tinta);color:var(--marfil);border-radius:var(--radio);padding:28px 24px;margin-top:24px;text-align:center}
+.ats-cta{background:var(--tinta);color:var(--marfil);border-radius:var(--r-md);padding:28px 24px;margin-top:24px;text-align:center}
 .ats-cta h2{color:var(--marfil);font-size:1.6rem;margin-bottom:8px}
 .ats-cta p{color:var(--niebla);max-width:30em;margin:0 auto}
 .ats-cta .cta-btn{margin-top:16px}
@@ -60,7 +57,7 @@
 
 /* Bloque de correo: superficie tinta como los CTA de la home. */
 #descarga{padding-block:8px 24px}
-.correo{background:var(--tinta);color:var(--niebla);border-radius:var(--radio);padding:32px 24px;text-align:center}
+.correo{background:var(--tinta);color:var(--niebla);border-radius:var(--r-md);padding:32px 24px;text-align:center}
 .correo h2{color:var(--marfil);font-size:1.6rem;margin-bottom:6px}
 .correo > p{max-width:30em;margin:0 auto}
 .correo a{color:var(--oro-palido)}
@@ -75,12 +72,12 @@
 #descarga#descarga .ml-form-embedBody,#descarga#descarga .ml-form-successBody{padding:0!important}
 /* El título y el texto del form ya están arriba en la marca: aquí sobrarían. */
 #descarga#descarga .ml-form-embedBody .ml-form-embedContent{display:none!important}
-#descarga#descarga .ml-form-fieldRow input{background:var(--marfil)!important;color:var(--tinta-texto)!important;border:1px solid var(--borde-oro)!important;border-radius:var(--radio)!important;font-family:"Alegreya Sans",system-ui,sans-serif!important;font-size:1.05rem!important;line-height:1.4!important;padding:12px 14px!important}
+#descarga#descarga .ml-form-fieldRow input{background:var(--marfil)!important;color:var(--tinta-texto)!important;border:1px solid var(--borde-oro)!important;border-radius:var(--r-md)!important;font-family:var(--sans)!important;font-size:1.05rem!important;line-height:1.4!important;padding:12px 14px!important}
 #descarga#descarga .ml-form-embedSubmit{margin:12px 0 0!important;float:none!important}
-#descarga#descarga .ml-form-embedSubmit button.primary{width:100%!important;background:var(--oro)!important;color:var(--tinta)!important;border-radius:999px!important;font-family:"Alegreya Sans",system-ui,sans-serif!important;font-size:1.05rem!important;font-weight:700!important;padding:14px 24px!important;line-height:1.3!important;height:auto!important}
+#descarga#descarga .ml-form-embedSubmit button.primary{width:100%!important;background:var(--oro)!important;color:var(--tinta)!important;border-radius:var(--r-pill)!important;font-family:var(--sans)!important;font-size:1.05rem!important;font-weight:700!important;padding:14px 24px!important;line-height:1.3!important;height:auto!important}
 #descarga#descarga .ml-form-embedSubmit button.primary:hover{background:var(--oro-palido)!important}
-#descarga#descarga .ml-form-successContent h4{font-family:"Marcellus",serif!important;color:var(--marfil)!important;font-size:1.35rem!important;text-align:center!important}
-#descarga#descarga .ml-form-successContent p{font-family:"Alegreya Sans",system-ui,sans-serif!important;color:var(--niebla)!important;font-size:1rem!important;line-height:1.5!important;text-align:center!important}
+#descarga#descarga .ml-form-successContent h4{font-family:var(--serif)!important;color:var(--marfil)!important;font-size:1.35rem!important;text-align:center!important}
+#descarga#descarga .ml-form-successContent p{font-family:var(--sans)!important;color:var(--niebla)!important;font-size:1rem!important;line-height:1.5!important;text-align:center!important}
 #descarga#descarga .ml-form-successContent p a{color:var(--oro-palido)!important}
 </style>
 <noscript><style>#ats-drop,#analizador details{display:none}</style></noscript>

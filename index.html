@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JobButler — Tu mayordomo de búsqueda de empleo</title>
+<title>Servicio de búsqueda de empleo en México | JobButler</title>
 <meta name="description" content="Servicio de búsqueda de empleo en México: cada semana, hasta 15 vacantes para tu perfil, CV optimizado para ATS y mensajes listos. $249 MXN al mes.">
 <meta property="og:title" content="JobButler — Tu mayordomo de búsqueda de empleo">
 <meta property="og:description" content="Cada semana: vacantes para tu perfil, CV optimizado y mensajes listos. Primera charola en 48 horas.">
@@ -22,9 +22,9 @@
 <link rel="canonical" href="https://jobbutler.com.mx/">
 <meta name="theme-color" content="#16233B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316233B'/%3E%3Cg fill='%23C9A45C' transform='translate(12,20)'%3E%3Cpath d='M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z'/%3E%3Cpath d='M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z'/%3E%3Crect x='16' y='8' width='8' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Fuente del H1 autoalojada: se pide junto con el HTML, sin esperar a marca.css. -->
+<link rel="preload" href="/fuentes/marcellus-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/marca.css">
 
 <!-- Precarga del LCP (imagen del hero). imagesrcset elige la misma variante que el <picture>: sin descarga doble. -->
 <link rel="preload" as="image" type="image/avif" fetchpriority="high"
@@ -37,32 +37,8 @@
   /* ============================================================
      JobButler — sistema de diseño 2026
      ============================================================ */
-  :root{
-    /* Marca */
-    --tinta:#16233B;
-    --medianoche:#0F1829;
-    --marfil:#F7F3EA;
-    --lino:#EEEBE3;
-    --oro:#C9A45C;
-    --oro-palido:#E3CD9A;
-    --oro-tinta:#8A6A28;      /* oro legible sobre fondo claro (AA 4.5:1) */
-    --niebla:#B9C2D4;
-    --tinta-texto:#1C2A44;
-    --gris:#626A79;           /* texto secundario sobre claro (AA 4.9:1) */
-    --gris-claro:#8B94A6;     /* texto secundario sobre oscuro (AA 5.7:1) */
-    /* Bordes y velos */
-    --borde-claro:rgba(22,35,59,.14);
-    --borde-oscuro:rgba(247,243,234,.16);
-    --borde-btn:rgba(247,243,234,.45);
-    --borde-oro:rgba(201,164,92,.5);
-    /* Halos del indicador de foco dual (WCAG 1.4.11) */
-    --halo-claro:rgba(247,243,234,.95);
-    --halo-oscuro:rgba(15,24,41,.92);
-    --grad-marca:linear-gradient(160deg,#16233B 0%,#0F1829 100%);
-    /* Tipografía */
-    --serif:"Marcellus",Georgia,"Times New Roman",serif;
-    --sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  }
+  /* Paleta, tipografía, radios y espaciado: /marca.css (única fuente de tokens).
+     Aquí solo quedan los componentes del home. */
 
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -70,7 +46,7 @@
     background:var(--marfil);
     color:var(--tinta-texto);
     font-family:var(--sans);
-    font-size:1.0625rem;line-height:1.5;
+    font-size:var(--t-body);line-height:var(--lh-body);
     -webkit-font-smoothing:antialiased;
   }
   img,video{max-width:100%}
@@ -122,7 +98,7 @@
 
   /* ---------- Botones ---------- */
   .btn{
-    display:inline-block;text-decoration:none;border-radius:999px;
+    display:inline-block;text-decoration:none;border-radius:var(--r-pill);
     font-size:1rem;touch-action:manipulation;transition:background .2s ease,color .2s ease,border-color .2s ease;
   }
   .btn--oro{background:var(--oro);color:var(--tinta);font-weight:700;padding:15px 30px}
@@ -137,7 +113,7 @@
     color:var(--tinta-texto);text-decoration:underline;
     text-decoration-color:var(--oro-tinta);text-underline-offset:3px;
   }
-  .link-sutil:hover{color:var(--gris)}
+  .link-sutil:hover{color:var(--texto-suave)}
 
   /* ---------- Header sticky ---------- */
   .site-header{
@@ -215,7 +191,7 @@
     position:absolute;right:20px;bottom:20px;z-index:3;
     width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
     display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid rgba(247,243,234,.65);border-radius:999px;
+    border:1px solid rgba(247,243,234,.65);border-radius:var(--r-pill);
     background:rgba(15,24,41,.82);color:var(--marfil);
     cursor:pointer;box-shadow:0 2px 12px rgba(15,24,41,.45);
     transition:background .2s ease,border-color .2s ease;
@@ -231,8 +207,8 @@
   .sec--navy h2,.sec--navy h3{color:var(--marfil)}
   .bloque-centro{max-width:640px;margin:0 auto;text-align:center}
   .bloque-centro .eyebrow{justify-content:center}
-  h2{font-size:clamp(2rem,3.6vw,2.75rem);line-height:1.08;color:var(--tinta-texto)}
-  .sub{font-size:1.125rem;line-height:1.5;color:var(--gris);margin-top:20px}
+  h2{font-size:var(--t-h2);line-height:1.08;color:var(--tinta-texto)}
+  .sub{font-size:var(--t-body);line-height:var(--lh-body);color:var(--texto-suave);margin-top:20px}
 
   /* ---------- Problema ---------- */
   .declaracion{
@@ -247,13 +223,14 @@
   }
   .duo .sub{max-width:480px;margin-top:22px}
   .beneficios{display:flex;flex-direction:column;gap:22px;margin-top:clamp(32px,4vw,40px)}
-  .beneficio{display:flex;gap:14px;align-items:flex-start;font-size:1.0625rem;line-height:1.5;color:var(--gris)}
-  .beneficio svg{flex:none;margin-top:7px;color:var(--oro-tinta)}
+  .beneficio{display:flex;gap:14px;align-items:flex-start;font-size:var(--t-body);line-height:var(--lh-body);color:var(--texto-suave)}
+  /* Viñeta: un trazo corto, no el moño (el moño queda solo como logo y sello). */
+  .beneficio::before{content:"";flex:none;width:16px;height:2px;margin-top:.8em;background:var(--oro-tinta)}
   .beneficio strong{color:var(--tinta-texto);font-weight:700}
 
   /* Tarjeta charola */
   .tray-card{
-    background:var(--marfil);border:1px solid var(--borde-oro);border-radius:12px;
+    background:var(--marfil);border:1px solid var(--borde-oro);border-radius:var(--r-md);
     padding:clamp(24px,3vw,32px);max-width:520px;margin:0 auto;
   }
   .tray-head{
@@ -262,8 +239,8 @@
   }
   .tray-head h3{font-size:1.25rem;color:var(--tinta-texto)}
   .badge{
-    flex:none;font-size:.65625rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--gris);border:1px solid var(--borde-claro);border-radius:999px;padding:4px 10px;
+    flex:none;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gris);border:1px solid var(--borde-claro);border-radius:var(--r-pill);padding:4px 10px;
   }
   .vacantes{margin-top:0}
   .vacante{
@@ -286,25 +263,80 @@
   /* ---------- CTA intermedio (lleva a #precio) ---------- */
   .cta-intermedio{display:flex;justify-content:center;margin-top:clamp(40px,5vw,56px)}
 
-  /* ---------- Rejilla de tarjetas ---------- */
-  .rejilla{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;
-    margin-top:clamp(40px,5vw,64px);
+  /* ---------- Problema: frase definitoria ---------- */
+  .definicion{max-width:560px;margin-left:auto;margin-right:auto;margin-top:var(--e-6)}
+
+  /* ---------- Comparativa: Ni bolsa, ni coach ---------- */
+  /* Tipográfica: filetes, sin cajas. La columna JobButler se distingue por el fondo lino
+     y un filete oro-tinta arriba (oro-tinta solo como trazo, no como texto, sobre lino). */
+  .comparativa-wrap{max-width:1040px;margin:clamp(40px,5vw,64px) auto 0}
+  .comparativa{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+  .comparativa th,.comparativa td{
+    padding:var(--e-5) var(--e-4);vertical-align:top;
+    font-size:var(--t-body);line-height:var(--lh-body);
+    border-bottom:1px solid var(--borde-claro);
   }
-  .card{border:1px solid var(--borde-claro);border-radius:12px;padding:28px}
-  .card svg{color:var(--oro-tinta);margin-bottom:18px;display:block}
-  .card .titulo{font-size:1.0625rem;font-weight:700;color:var(--tinta-texto);margin-bottom:8px}
-  .card p:last-child{font-size:1rem;line-height:1.5;color:var(--gris)}
+  .comparativa thead th{
+    font-family:var(--serif);font-weight:400;font-size:var(--t-h3);line-height:1.2;
+    color:var(--tinta-texto);border-bottom:1px solid var(--tinta-texto);
+  }
+  .comparativa thead td{border-bottom:1px solid var(--tinta-texto)}
+  .comparativa tbody th{font-weight:700;color:var(--tinta-texto);width:28%}
+  .comparativa td{color:var(--texto-suave)}
+  .comparativa .cmp-jb{background:var(--lino);color:var(--tinta-texto)}
+  .comparativa thead .cmp-jb{border-top:3px solid var(--oro-tinta);border-radius:var(--r-sm) var(--r-sm) 0 0}
+  .comparativa tbody tr:last-child .cmp-jb{border-radius:0 0 var(--r-sm) var(--r-sm)}
+  .cmp-etq{display:none}
+
+  /* En móvil cada pregunta se apila: pregunta, y debajo las tres respuestas con su etiqueta.
+     Las cabeceras de columna siguen en el árbol de accesibilidad (fuera de pantalla). */
+  @media (max-width:700px){
+    .comparativa,.comparativa tbody,.comparativa tr,.comparativa th,.comparativa td{display:block;width:100%}
+    .comparativa thead tr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .comparativa tbody tr{padding:var(--e-6) 0;border-bottom:1px solid var(--borde-claro)}
+    .comparativa tbody tr:first-child{border-top:1px solid var(--tinta-texto)}
+    .comparativa tbody th{width:auto;padding:0 0 var(--e-3);border:0;font-family:var(--serif);font-weight:400;font-size:var(--t-h3);line-height:1.25}
+    .comparativa td{padding:var(--e-3) 0;border:0;border-top:1px solid var(--borde-claro)}
+    .comparativa td.cmp-jb{padding:var(--e-3) var(--e-4);margin-top:var(--e-2);border-top:3px solid var(--oro-tinta);border-radius:var(--r-sm)}
+    .comparativa tbody tr:last-child .cmp-jb{border-radius:var(--r-sm)}
+    .cmp-etq{
+      display:block;font-size:var(--t-label);font-weight:700;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--gris);margin-bottom:2px;
+    }
+  }
 
   /* ---------- Promesa ---------- */
+  /* Tratamiento editorial: sello + cita + un antes/después de una línea de CV. */
   .promesa{
     max-width:880px;margin:0 auto;text-align:center;
-    border:1px solid var(--borde-oscuro);border-radius:12px;padding:clamp(32px,5vw,56px);
-    display:flex;flex-direction:column;align-items:center;gap:18px;
+    display:flex;flex-direction:column;align-items:center;gap:var(--e-5);
   }
-  .promesa svg{color:var(--oro)}
-  .promesa h2{font-size:clamp(1.625rem,3vw,2.125rem);line-height:1.15}
-  .promesa p{max-width:640px;font-size:1.0625rem;line-height:1.55;color:var(--niebla)}
+  .sello{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:88px;height:88px;border-radius:50%;color:var(--oro);
+    border:1px solid var(--oro);box-shadow:0 0 0 5px var(--tinta),0 0 0 6px var(--borde-oscuro);
+  }
+  .promesa .cita{line-height:1.15;max-width:18ch}
+  .cita-sub{max-width:560px;font-size:var(--t-body);line-height:var(--lh-body);color:var(--niebla)}
+  .antes-despues{
+    width:100%;margin-top:var(--e-6);text-align:left;
+    border-top:1px solid var(--borde-oscuro);padding-top:var(--e-6);
+  }
+  .antes-despues figcaption{
+    display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-3);
+    font-size:var(--t-small);color:var(--niebla);
+  }
+  .badge--oscuro{color:var(--niebla);border-color:var(--borde-oscuro)}
+  .ad-par{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+    gap:var(--e-6);margin-top:var(--e-5);
+  }
+  .ad-etq{font-size:var(--t-label);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--niebla)}
+  .ad-linea{margin-top:var(--e-2);padding-left:var(--e-4);font-size:var(--t-body);line-height:var(--lh-body)}
+  .ad-antes .ad-linea{color:var(--niebla);border-left:2px solid var(--borde-oscuro)}
+  .ad-despues .ad-etq{color:var(--oro)}
+  .ad-despues .ad-linea{color:var(--marfil);border-left:2px solid var(--oro)}
+  .ad-nota{margin-top:var(--e-5);font-size:var(--t-small);line-height:1.5;color:var(--niebla)}
 
   /* ---------- Pasos ---------- */
   .pasos-head{margin-top:clamp(64px,8vw,96px)}
@@ -316,7 +348,7 @@
   .paso .num{font-family:var(--serif);font-size:3.5rem;line-height:1;color:var(--oro)}
   /* h3 desde A2: se replica el aspecto sans/700 del diseño sobre el h3 heredado. */
   .paso .titulo{font-family:var(--sans);font-size:1.125rem;font-weight:700;color:var(--marfil);text-wrap:wrap}
-  .paso p:last-child{font-size:1rem;line-height:1.55;color:var(--niebla)}
+  .paso p:last-child{font-size:var(--t-body);line-height:var(--lh-body);color:var(--niebla)}
 
   /* ---------- Quién está detrás ---------- */
   .quien{
@@ -332,7 +364,7 @@
   .quien-texto .eyebrow{margin-bottom:8px}
   .quien-lugar{font-size:.875rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
   .quien-frase{font-family:var(--serif);font-size:clamp(1.375rem,2.4vw,1.625rem);line-height:1.3;color:var(--tinta-texto);margin-top:6px}
-  .quien-mas{font-size:1.0625rem;line-height:1.55;color:var(--gris)}
+  .quien-mas{font-size:var(--t-body);line-height:var(--lh-body);color:var(--texto-suave)}
 
   /* ---------- Precio ---------- */
   .precio-wrap{max-width:1040px;margin:0 auto;padding:0 24px}
@@ -343,16 +375,17 @@
   .precio-col{display:flex;flex-direction:column;align-items:center;text-align:center}
   .monto{font-family:var(--serif);font-size:clamp(5.5rem,11vw,8.25rem);line-height:1;color:var(--oro-tinta)}
   .unidad{font-size:.8125rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);margin-top:4px}
-  .ancla{font-style:italic;font-size:1rem;line-height:1.5;color:var(--gris);max-width:360px;margin-top:20px}
+  /* Sin itálica (no se descarga): el ancla se distingue por la serif, como una nota al margen. */
+  .ancla{font-family:var(--serif);font-size:var(--t-body);line-height:1.45;color:var(--texto-suave);max-width:360px;margin-top:20px}
   .incluye{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
-  .incluye li{font-size:1.0625rem;line-height:1.5;color:var(--tinta-texto)}
+  .incluye li{font-size:var(--t-body);line-height:var(--lh-body);color:var(--tinta-texto)}
   .chip-cupon{
     display:inline-block;border:1px solid var(--oro-tinta);border-radius:6px;padding:2px 8px;
     font-weight:700;letter-spacing:.08em;color:var(--tinta-texto);
     background:none;font-family:inherit;font-size:inherit;cursor:pointer;
   }
   .chip-cupon:hover{background:rgba(138,106,40,.08)}
-  .fine{font-size:.9375rem;line-height:1.5;color:var(--gris);margin-top:16px}
+  .fine{font-size:var(--t-small);line-height:1.5;color:var(--texto-suave);margin-top:16px}
 
   /* ---------- FAQ ---------- */
   .faq-wrap{max-width:800px;margin:0 auto;padding:0 24px}
@@ -361,7 +394,7 @@
   .faq-item summary{
     display:flex;align-items:center;justify-content:space-between;gap:20px;
     padding:20px 0;cursor:pointer;list-style:none;
-    font-size:1.0625rem;font-weight:700;color:var(--tinta-texto);
+    font-size:var(--t-body);font-weight:700;color:var(--tinta-texto);
   }
   .faq-item summary::-webkit-details-marker{display:none}
   .faq-item .fx{
@@ -369,7 +402,7 @@
     transition:transform .3s ease;
   }
   .faq-item[open] .fx{transform:rotate(45deg)}
-  .faq-item p{padding:0 0 20px;font-size:1rem;line-height:1.6;color:var(--gris);max-width:68ch}
+  .faq-item p{padding:0 0 20px;font-size:var(--t-body);line-height:1.6;color:var(--texto-suave);max-width:68ch}
 
   /* ---------- Cierre ---------- */
   /* Degradado de marca, sin foto: el velo al 86 % sobre la foto clara daba un pizarra
@@ -393,7 +426,7 @@
   .footer-col{display:flex;flex-direction:column;gap:12px}
   .footer-titulo{
     font-size:.75rem;font-weight:700;font-family:var(--sans);letter-spacing:.2em;
-    text-transform:uppercase;color:var(--gris-claro);line-height:1.4;
+    text-transform:uppercase;color:var(--niebla);line-height:1.4;
   }
   .footer-col a{display:flex;align-items:center;min-height:24px;color:var(--niebla);text-decoration:none;font-size:.9375rem;transition:color .2s ease}
   .footer-col a:hover{color:var(--marfil)}
@@ -402,7 +435,7 @@
     display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;
     margin-top:clamp(40px,5vw,56px);padding-top:24px;border-top:1px solid var(--borde-oscuro);
   }
-  .footer-bar p{font-size:.875rem;color:var(--gris-claro)}
+  .footer-bar p{font-size:var(--t-label);color:var(--niebla)}
   .footer-bar a{display:inline-flex;align-items:center;min-height:24px;font-size:.875rem;color:var(--niebla);text-decoration:none}
   .footer-bar a:hover{color:var(--marfil)}
 
@@ -421,7 +454,7 @@
     /* Sin JS el botón no haría nada: solo aparece si el script puede abrir el menú. */
     .js .nav-toggle{
       display:inline-flex;align-items:center;justify-content:center;flex:none;
-      width:44px;height:44px;padding:0;border:1px solid var(--borde-btn);border-radius:999px;
+      width:44px;height:44px;padding:0;border:1px solid var(--borde-btn);border-radius:var(--r-pill);
       background:none;color:var(--marfil);cursor:pointer;
     }
     .js .nav-toggle[aria-expanded="true"]{border-color:var(--oro);color:var(--oro-palido)}
@@ -475,8 +508,8 @@
       "name": "JobButler",
       "url": "https://jobbutler.com.mx/",
       "email": "hola@jobbutler.com.mx",
-      "logo": "https://jobbutler.com.mx/og-image.png",
-      "description": "Servicio de membresía de búsqueda de empleo en México.",
+      "logo": "https://jobbutler.com.mx/logo-512.png",
+      "description": "JobButler es un servicio de búsqueda de empleo en México que, cada semana, entrega a cada cliente hasta 15 vacantes reales para su perfil, su CV ajustado para las mejores y el mensaje al reclutador ya escrito. Lo prepara una persona, con ayuda de IA.",
       "founder": {
         "@type": "Person",
         "name": "Ricardo Mendoza",
@@ -499,6 +532,13 @@
         "@type": "Offer",
         "price": "249",
         "priceCurrency": "MXN",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "249",
+          "priceCurrency": "MXN",
+          "billingDuration": "P1M",
+          "unitText": "mes"
+        },
         "url": "https://jobbutler.com.mx/",
         "availability": "https://schema.org/InStock"
       }
@@ -656,6 +696,7 @@
       <div class="bloque-centro bloque-centro--amplio" data-rv>
         <p class="eyebrow eyebrow--centro">El segundo trabajo</p>
         <p class="declaracion" id="problema-txt">Buscar empleo es un segundo trabajo que nadie te paga. Aplicas de noche, tu CV se pierde en un filtro automático y la vacante que te ilusionó llevaba semanas cerrada. No te falta talento: te faltan tiempo y método.</p>
+        <p class="sub definicion">JobButler es un servicio de búsqueda de empleo en México que hace ese segundo trabajo por ti: cada semana te entrega vacantes reales para tu perfil, tu CV ajustado y el mensaje al reclutador ya escrito.</p>
       </div>
     </div>
   </section>
@@ -674,28 +715,13 @@
 
           <ul class="beneficios">
             <li class="beneficio">
-              <svg width="20" height="12" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
-                <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
-                <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
-                <rect x="16" y="8" width="8" height="8" rx="2"/>
-              </svg>
               <span><strong>Tiempo recuperado</strong> — Nosotros buscamos y filtramos por ti. Tú revisas tu charola en minutos, no en noches.</span>
             </li>
             <li class="beneficio">
-              <svg width="20" height="12" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
-                <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
-                <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
-                <rect x="16" y="8" width="8" height="8" rx="2"/>
-              </svg>
               <span><strong>Avance visible cada semana</strong> — En tu charola de cada semana hay vacantes nuevas, tu CV listo y tus mensajes listos.</span>
             </li>
             <li class="beneficio">
-              <svg width="20" height="12" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
-                <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
-                <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
-                <rect x="16" y="8" width="8" height="8" rx="2"/>
-              </svg>
-              <span><strong>Sin inventos</strong> — Tu CV pasa los filtros ATS con tu experiencia real. Jamás inventamos datos.</span>
+              <span><strong>Sin inventos</strong> — Tu CV pasa los filtros ATS con tu experiencia real.</span>
             </li>
           </ul>
         </div>
@@ -746,43 +772,46 @@
         <p class="sub">La bolsa te da un buscador. El coach te da consejos. JobButler te entrega el trabajo ya hecho.</p>
       </div>
 
-      <div class="rejilla" data-rv>
-        <div class="card">
-          <svg width="24" height="14" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
-            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
-            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
-            <rect x="16" y="8" width="8" height="8" rx="2"/>
-          </svg>
-          <p class="titulo">Vacantes reales, ordenadas</p>
-          <p>Con puntaje de compatibilidad del 1 al 10, calculado contra tu perfil real.</p>
-        </div>
-        <div class="card">
-          <svg width="24" height="14" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
-            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
-            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
-            <rect x="16" y="8" width="8" height="8" rx="2"/>
-          </svg>
-          <p class="titulo">El top filtrado para ti</p>
-          <p>Por tu salario mínimo, tu ciudad y tu modalidad: remoto, híbrido o presencial.</p>
-        </div>
-        <div class="card">
-          <svg width="24" height="14" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
-            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
-            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
-            <rect x="16" y="8" width="8" height="8" rx="2"/>
-          </svg>
-          <p class="titulo">CV optimizado para ATS</p>
-          <p>Ajustado para tus 2 o 3 mejores vacantes de la semana. Sin inventar nada.</p>
-        </div>
-        <div class="card">
-          <svg width="24" height="14" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
-            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
-            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
-            <rect x="16" y="8" width="8" height="8" rx="2"/>
-          </svg>
-          <p class="titulo">Mensajes de contacto listos</p>
-          <p>Redactados para enviar a reclutadores o para pedir referidos. Solo copia y envía.</p>
-        </div>
+      <!-- Comparación tipográfica (H10). Los role explícitos conservan la semántica de
+           tabla cuando en móvil las filas se apilan con display:block (Safari la pierde). -->
+      <div class="comparativa-wrap" data-rv>
+        <table class="comparativa" role="table">
+          <caption class="sr-only">Quién hace cada parte de la búsqueda con una bolsa de trabajo, con un coach y con JobButler</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <td class="cmp-vacia"></td>
+              <th scope="col" role="columnheader">Bolsa de trabajo</th>
+              <th scope="col" role="columnheader">Coach</th>
+              <th scope="col" role="columnheader" class="cmp-jb">JobButler</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">¿Quién busca las vacantes?</th>
+              <td role="cell"><span class="cmp-etq" aria-hidden="true">Bolsa de trabajo</span>Tú, en su buscador.</td>
+              <td role="cell"><span class="cmp-etq" aria-hidden="true">Coach</span>Tú. Te orienta sobre dónde buscar.</td>
+              <td role="cell" class="cmp-jb"><span class="cmp-etq" aria-hidden="true">JobButler</span>Nosotros: hasta 15 por semana, filtradas por tu sueldo, tu ciudad y tu modalidad.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">¿Quién ajusta tu CV?</th>
+              <td role="cell"><span class="cmp-etq" aria-hidden="true">Bolsa de trabajo</span>Tú, o lo subes tal cual.</td>
+              <td role="cell"><span class="cmp-etq" aria-hidden="true">Coach</span>Tú, con sus recomendaciones.</td>
+              <td role="cell" class="cmp-jb"><span class="cmp-etq" aria-hidden="true">JobButler</span>Nosotros, para tus 2 o 3 mejores vacantes de la semana. Sin inventar nada.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">¿Quién escribe el mensaje al reclutador?</th>
+              <td role="cell"><span class="cmp-etq" aria-hidden="true">Bolsa de trabajo</span>Tú.</td>
+              <td role="cell"><span class="cmp-etq" aria-hidden="true">Coach</span>Tú, con su guía.</td>
+              <td role="cell" class="cmp-jb"><span class="cmp-etq" aria-hidden="true">JobButler</span>Nosotros. Te lo dejamos escrito; tú lo revisas y lo envías.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">¿Cuánto tiempo te cuesta?</th>
+              <td role="cell"><span class="cmp-etq" aria-hidden="true">Bolsa de trabajo</span>Todo el que le dediques a buscar, filtrar y escribir.</td>
+              <td role="cell"><span class="cmp-etq" aria-hidden="true">Coach</span>Sus sesiones, más el trabajo que te deja.</td>
+              <td role="cell" class="cmp-jb"><span class="cmp-etq" aria-hidden="true">JobButler</span>Lo que tardes en revisar tu charola y decidir a cuáles postularte.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -794,13 +823,31 @@
     <div class="wrap">
 
       <div class="promesa" data-rv>
-        <svg width="44" height="26" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
-          <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
-          <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
-          <rect x="16" y="8" width="8" height="8" rx="2"/>
-        </svg>
-        <h2>Jamás inventamos datos en tu CV.</h2>
-        <p>Es nuestra regla más estricta. Optimizamos formato, palabras clave y orden para que tu CV pase los filtros ATS, pero cada línea sale de tu experiencia real. Nada inventado, nada exagerado.</p>
+        <!-- El moño como sello de la promesa: uno de sus dos únicos usos (el otro es el logo). -->
+        <span class="sello" aria-hidden="true">
+          <svg width="48" height="29" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/>
+            <path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/>
+            <rect x="16" y="8" width="8" height="8" rx="2"/>
+          </svg>
+        </span>
+        <h2 class="cita">«Jamás inventamos datos en tu CV.»</h2>
+        <p class="cita-sub">Ajustamos cómo cuentas lo que hiciste. Nunca agregamos lo que no hiciste. Es nuestra regla más estricta.</p>
+
+        <figure class="antes-despues">
+          <figcaption><span class="badge badge--oscuro">Ejemplo</span> Una línea de CV, antes y después</figcaption>
+          <div class="ad-par">
+            <div class="ad-antes">
+              <p class="ad-etq">Antes</p>
+              <p class="ad-linea">Encargado de diversas funciones, como pagos a proveedores, conciliaciones bancarias y apoyo en cierres mensuales.</p>
+            </div>
+            <div class="ad-despues">
+              <p class="ad-etq">Después</p>
+              <p class="ad-linea">Gestioné pagos a proveedores y conciliaciones bancarias; apoyé el cierre mensual.</p>
+            </div>
+          </div>
+          <p class="ad-nota">Los mismos hechos, mejor contados: el verbo al frente, las palabras que busca el filtro ATS y nada de relleno.</p>
+        </figure>
       </div>
 
       <div class="bloque-centro pasos-head" data-rv>

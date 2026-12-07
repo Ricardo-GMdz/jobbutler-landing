@@ -1,18 +1,11 @@
-:root{
-  --tinta:#16233B; --medianoche:#0F1829; --marfil:#F7F3EA; --lino:#EEEBE3;
-  --oro:#C9A45C; --oro-palido:#E3CD9A; --niebla:#B9C2D4; --tinta-texto:#1C2A44;
-  /* Legibles sobre marfil (AA 4.5:1), los mismos valores que index.html */
-  --oro-tinta:#8A6A28; --gris:#626A79;
-  --borde-claro:rgba(22,35,59,.14); --borde-oro:rgba(201,164,92,.5);
-  --halo-claro:rgba(247,243,234,.95); --halo-oscuro:rgba(15,24,41,.92);
-  --radio:12px;
-}
+/* Tokens (paleta, tipografía, radios, espaciado) y @font-face: /marca.css, que cada
+   página enlaza ANTES que este archivo. Aquí solo van los componentes del blog. */
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--marfil);color:var(--tinta-texto);
-  font-family:"Alegreya Sans",system-ui,sans-serif;font-size:18px;line-height:1.7;
+  font-family:var(--sans);font-size:var(--t-body);line-height:1.7;
   -webkit-font-smoothing:antialiased}
-h1,h2,h3,.display{font-family:"Marcellus",serif;font-weight:400;color:var(--tinta);text-wrap:balance;line-height:1.2}
+h1,h2,h3,.display{font-family:var(--serif);font-weight:400;color:var(--tinta);text-wrap:balance;line-height:1.2}
 a{color:var(--oro-tinta)}
 /* Foco dual, igual que la home: trazo + halo de contraste opuesto. */
 a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{
@@ -24,12 +17,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visibl
 /* Logo canónico: moño curvo en oro + wordmark en marfil sobre fondo oscuro. */
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:24px;text-decoration:none;color:var(--marfil)}
 .brand svg{flex:none;color:var(--oro)}
-.brand span{font-family:"Marcellus",serif;font-size:1.25rem;letter-spacing:.02em;color:var(--marfil)}
+.brand span{font-family:var(--serif);font-size:1.25rem;letter-spacing:.02em;color:var(--marfil)}
 
 .blognav{background:var(--tinta);padding:18px 0}
 .blognav .wrap{display:flex;align-items:center;justify-content:space-between;max-width:1080px}
 .blognav a{color:var(--oro-palido);text-decoration:none}
 .blognav .brand,.blognav .brand span{color:var(--marfil)}
+/* Misma cabecera que el home: moño + JobButler a la izquierda; a la derecha el
+   analizador gratis y «Únete», que lleva a #precio (Stripe solo vive ahí). */
+.blognav .wrap{flex-wrap:wrap;gap:var(--e-2) var(--e-6)}
+.blognav-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-1) var(--e-6)}
+.blognav-links a{display:inline-flex;align-items:center;min-height:44px;
+  color:var(--niebla);font-size:var(--t-small);font-weight:500;transition:color .2s ease}
+.blognav-links a:hover{color:var(--marfil)}
+.blognav-links .blognav-unete{background:var(--oro);color:var(--tinta);font-weight:700;
+  padding:0 var(--e-5);border-radius:var(--r-pill);transition:background .2s ease}
+.blognav-links .blognav-unete:hover{background:var(--oro-palido);color:var(--tinta)}
+/* En móvil los enlaces van SIEMPRE en su propio renglón. Si se dejara al azar del
+   ancho, con la fuente de respaldo cabían en uno y con Alegreya en dos: ese salto
+   empujaba el main (CLS 0.17 en Lighthouse móvil sobre /blog/). */
+@media (max-width:640px){.blognav-links{flex-basis:100%}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .blognav-links a,.post-card{transition:none}
+}
 
 article,article.wrap{padding-block:48px 24px}
 article h1{font-size:2.1rem;margin-bottom:12px}
@@ -38,12 +49,12 @@ article p{margin:0 0 18px}
 article ul,article ol{margin:0 0 18px 24px}
 article li{margin-bottom:8px}
 .meta{color:var(--gris);font-size:.95rem;margin-bottom:28px}
-.cta-box{background:var(--tinta);color:var(--marfil);border-radius:var(--radio);padding:28px;margin:36px 0;text-align:center}
+.cta-box{background:var(--tinta);color:var(--marfil);border-radius:var(--r-md);padding:28px;margin:36px 0;text-align:center}
 .cta-box h3{color:var(--marfil);margin-bottom:8px}
 .cta-btn{display:inline-block;background:var(--oro);color:var(--tinta);text-decoration:none;
-  font-weight:700;padding:14px 28px;border-radius:999px;margin-top:12px}
+  font-weight:700;padding:14px 28px;border-radius:var(--r-pill);margin-top:12px}
 .cta-btn:hover{background:var(--oro-palido);color:var(--tinta)}
-.post-card{display:block;background:transparent;border:1px solid var(--borde-claro);border-radius:var(--radio);
+.post-card{display:block;background:transparent;border:1px solid var(--borde-claro);border-radius:var(--r-md);
   padding:24px;margin-bottom:20px;text-decoration:none;color:inherit;transition:box-shadow .2s,border-color .2s}
 .post-card:hover{border-color:var(--borde-oro);box-shadow:0 8px 24px rgba(22,35,59,.12)}
 .post-card h2{font-size:1.4rem;margin-bottom:6px}
