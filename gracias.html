@@ -33,29 +33,49 @@
   src="https://www.facebook.com/tr?id=1010331998433627&ev=PageView&noscript=1"/></noscript>
 <!-- Conversión: purchase — solo si venimos de un pago real de Stripe -->
 <script>
+  // El importe NO se afirma: si un cupón se aplica, el primer cobro real es menor, y
+  // esta página no sabe si se aplicó. Solo se reporta si la URL de éxito lo trae
+  // (?v=, configurado en un Payment Link propio; ver docs/marketing/medicion-fase4.md).
+  // Sin ?v= válido, purchase va sin value: el ingreso real se lee en Stripe.
+  var IMPORTE_MIN = 1;
+  var IMPORTE_MAX = 1000;
+  function importeDeCompra(params) {
+    var crudo = params.get('v');
+    if (!crudo || !/^\d{1,4}(\.\d{1,2})?$/.test(crudo)) return null;
+    var importe = Number(crudo);
+    return importe >= IMPORTE_MIN && importe <= IMPORTE_MAX ? importe : null;
+  }
   document.addEventListener('DOMContentLoaded', function () {
     var params = new URLSearchParams(window.location.search);
     var sessionId = params.get('session_id');
     // Stripe adjunta ?session_id=cs_... al redirigir tras el pago.
     // Sin ese parámetro (visita directa) NO contamos conversión.
     if (sessionId && sessionId.indexOf('cs_') === 0) {
-      if (window.gtag) gtag('event', 'purchase', {
-        transaction_id: sessionId,
-        currency: 'MXN',
-        value: 249,
-        items: [{ item_name: 'Membresia JobButler', price: 249, quantity: 1 }]
-      });
+      var importe = importeDeCompra(params);
+      var compra = { transaction_id: sessionId, currency: 'MXN' };
+      var pixel = { currency: 'MXN' };
+      if (importe !== null) {
+        compra.value = importe;
+        compra.items = [{ item_name: 'Membresia JobButler', price: importe, quantity: 1 }];
+        pixel.value = importe;
+      }
+      if (window.gtag) gtag('event', 'purchase', compra);
       // eventID = session_id → deduplica con la API de Conversiones (fase futura)
-      if (window.fbq) fbq('track', 'Purchase',
-        { currency: 'MXN', value: 249 },
-        { eventID: sessionId });
+      if (window.fbq) fbq('track', 'Purchase', pixel, { eventID: sessionId });
     }
-    // Higiene: una vez usado, quitar session_id de la URL para que no quede en el
+    // Higiene: una vez usado, quitar session_id (y v) de la URL para que no quede en el
     // historial ni viaje en hits posteriores. (El embed de Tally corre al parsear el
     // body — antes de DOMContentLoaded — así que ya lo capturó.)
     if (sessionId && window.history && history.replaceState) {
       history.replaceState(null, '', window.location.pathname);
     }
+    // WhatsApp con el alta: contacto de soporte, no conversión.
+    document.querySelectorAll('a[data-wa]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (window.gtag) gtag('event', 'contact', { method: 'whatsapp', location: el.getAttribute('data-wa') });
+        if (window.fbq) fbq('track', 'Contact');
+      });
+    });
   });
 </script>
 <!-- ============ /Analytics JobButler ============ -->
@@ -147,7 +167,7 @@
       <li><b>Tu primera charola, en 48 horas.</b> Vacantes elegidas para tu perfil, con tu CV ajustado y mensajes listos. Después, una cada semana.</li>
     </ol>
 
-    <p class="contacto">¿Dudas? Escríbenos a <a href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a></p>
+    <p class="contacto">¿Dudas con tu alta? <a href="https://wa.me/528120788939?text=Hola%2C%20acabo%20de%20pagar%20JobButler%20y%20tengo%20una%20duda%20con%20mi%20alta" target="_blank" rel="noopener noreferrer" data-wa="gracias">Escríbenos por WhatsApp</a> o a <a href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a>.</p>
   </div>
 </main>
 

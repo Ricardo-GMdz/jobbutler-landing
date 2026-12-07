@@ -379,12 +379,6 @@
   .ancla{font-family:var(--serif);font-size:var(--t-body);line-height:1.45;color:var(--texto-suave);max-width:360px;margin-top:20px}
   .incluye{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
   .incluye li{font-size:var(--t-body);line-height:var(--lh-body);color:var(--tinta-texto)}
-  .chip-cupon{
-    display:inline-block;border:1px solid var(--oro-tinta);border-radius:6px;padding:2px 8px;
-    font-weight:700;letter-spacing:.08em;color:var(--tinta-texto);
-    background:none;font-family:inherit;font-size:inherit;cursor:pointer;
-  }
-  .chip-cupon:hover{background:rgba(138,106,40,.08)}
   .fine{font-size:var(--t-small);line-height:1.5;color:var(--texto-suave);margin-top:16px}
 
   /* ---------- FAQ ---------- */
@@ -556,6 +550,7 @@
 {"@type":"Question","name":"¿Ustedes postulan por mí?","acceptedAnswer":{"@type":"Answer","text":"No. Tú eliges a qué vacantes postularte y tú envías cada postulación, con el CV y el mensaje que te dejamos preparados. Así cada envío sale con tu nombre y con tu decisión."}},
 {"@type":"Question","name":"¿Garantizan que consiga empleo?","acceptedAnswer":{"@type":"Answer","text":"No. La decisión de contratar es de cada empresa y nadie puede prometerla con honestidad. Lo que sí hacemos cada semana es poner frente a ti vacantes reales que encajan con tu perfil, con tu CV ajustado y el mensaje ya escrito, para que postularte te cueste minutos y no noches."}},
 {"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"Con tarjeta, en la página de pago de Stripe. El cargo es mensual y Stripe te manda el recibo a tu correo."}},
+{"@type":"Question","name":"¿Puedo preguntar algo antes de suscribirme?","acceptedAnswer":{"@type":"Answer","text":"Sí. Escríbenos por WhatsApp y te responde la persona que prepara las charolas. Si tu caso no encaja con lo que hacemos, te lo decimos antes de que pagues."}},
 {"@type":"Question","name":"¿Qué pasa justo después de pagar?","acceptedAnswer":{"@type":"Answer","text":"Llenas un formulario de perfil (unos minutos): puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera charola, que llega en máximo 48 horas."}},
 {"@type":"Question","name":"¿Cómo me entregan todo?","acceptedAnswer":{"@type":"Answer","text":"En tu portal personal, con el historial completo de tu búsqueda, y con soporte directo por WhatsApp para ajustar filtros o resolver dudas en el camino."}},
 {"@type":"Question","name":"¿Y si consigo empleo o ya no lo necesito?","acceptedAnswer":{"@type":"Answer","text":"Cancelas cuando quieras, sin plazos forzosos ni penalizaciones: basta un mensaje y no se te vuelve a cobrar. Que canceles porque ya firmaste es el mejor final posible del servicio."}},
@@ -604,12 +599,13 @@
         });
       });
     });
-    // Cupón BUTLER100: evento propio para segmentar a quien lo canjea (primer mes $149,
-    // no los 249 de lista que reporta begin_checkout).
-    document.querySelectorAll('.chip-cupon').forEach(function (el) {
+    // WhatsApp antes de la compra: contacto, no conversión. `data-wa` dice desde
+    // dónde se escribe (precio, faq). El cupón ya no tiene evento: va prellenado en
+    // el enlace de Stripe y su canje real se lee en Stripe, no en un clic.
+    document.querySelectorAll('a[data-wa]').forEach(function (el) {
       el.addEventListener('click', function () {
-        if (window.gtag) gtag('event', 'select_promotion', { promotion_id: 'BUTLER100' });
-        if (window.fbq) fbq('trackCustom', 'CouponView', { code: 'BUTLER100' });
+        if (window.gtag) gtag('event', 'contact', { method: 'whatsapp', location: el.getAttribute('data-wa') });
+        if (window.fbq) fbq('track', 'Contact');
       });
     });
   });
@@ -929,8 +925,7 @@
             <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Sin plazos forzosos: cancela cuando quieras</li>
           </ul>
           <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02">Empieza hoy — $249 MXN/mes</a>
-          <p class="fine">Con el cupón <button type="button" class="chip-cupon" aria-label="Cupon BUTLER100, cien pesos de descuento el primer mes">BUTLER100</button> tu primer mes cuesta $149 en vez de $249.</p>
-          <p class="fine">¿Dudas antes de unirte? Escríbenos a <a class="link-sutil" href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a>.</p>
+          <p class="fine"><a class="link-sutil" href="https://wa.me/528120788939?text=Hola%2C%20tengo%20una%20duda%20sobre%20JobButler%20antes%20de%20suscribirme" target="_blank" rel="noopener noreferrer" data-wa="precio">¿Dudas? Escríbenos por WhatsApp</a> o a <a class="link-sutil" href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a>.</p>
         </div>
       </div>
     </div>
@@ -979,6 +974,10 @@
           <details class="faq-item">
             <summary><span>¿Cómo pago?</span><span class="fx" aria-hidden="true">+</span></summary>
             <p>Con tarjeta, en la página de pago de Stripe. El cargo es mensual y Stripe te manda el recibo a tu correo.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>¿Puedo preguntar algo antes de suscribirme?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Sí. <a class="link-sutil" href="https://wa.me/528120788939?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20JobButler%20que%20no%20vi%20en%20las%20preguntas%20frecuentes" target="_blank" rel="noopener noreferrer" data-wa="faq">Escríbenos por WhatsApp</a> y te responde la persona que prepara las charolas. Si tu caso no encaja con lo que hacemos, te lo decimos antes de que pagues.</p>
           </details>
           <details class="faq-item">
             <summary><span>¿Qué pasa justo después de pagar?</span><span class="fx" aria-hidden="true">+</span></summary>
