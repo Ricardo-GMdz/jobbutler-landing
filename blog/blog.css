@@ -1,6 +1,8 @@
 :root{
   --tinta:#16233B; --medianoche:#0F1829; --marfil:#F7F3EA;
   --oro:#C9A45C; --oro-palido:#E3CD9A; --niebla:#B9C2D4; --tinta-texto:#1C2A44;
+  /* Legibles sobre marfil (AA 4.5:1), los mismos valores que index.html */
+  --oro-tinta:#8A6A28; --gris:#626A79;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -8,7 +10,7 @@ body{background:var(--marfil);color:var(--tinta-texto);
   font-family:"Alegreya Sans",system-ui,sans-serif;font-size:18px;line-height:1.7;
   -webkit-font-smoothing:antialiased}
 h1,h2,h3,.display{font-family:"Marcellus",serif;font-weight:400;color:var(--tinta);text-wrap:balance}
-a{color:#9c7b2e}
+a{color:var(--oro-tinta)}
 .wrap{max-width:720px;margin:0 auto;padding:0 24px}
 nav.blognav{background:var(--tinta);padding:18px 0}
 nav.blognav .wrap{display:flex;align-items:center;justify-content:space-between;max-width:1080px}
@@ -20,7 +22,7 @@ article h2{font-size:1.5rem;margin:36px 0 12px}
 article p{margin:0 0 18px}
 article ul,article ol{margin:0 0 18px 24px}
 article li{margin-bottom:8px}
-.meta{color:#6b7280;font-size:.95rem;margin-bottom:28px}
+.meta{color:var(--gris);font-size:.95rem;margin-bottom:28px}
 .cta-box{background:var(--tinta);color:var(--marfil);border-radius:16px;padding:28px;margin:36px 0;text-align:center}
 .cta-box h3{color:#fff;margin-bottom:8px}
 .cta-btn{display:inline-block;background:var(--oro);color:var(--tinta);text-decoration:none;

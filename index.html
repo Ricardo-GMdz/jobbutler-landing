@@ -157,6 +157,8 @@
     color:var(--niebla);text-decoration:none;font-size:.9375rem;font-weight:500;
     transition:color .2s ease;
   }
+  /* Alto mínimo táctil de WCAG 2.2 (24 px); el botón del menú ya lo supera. */
+  .nav-links a:not(.btn){display:inline-flex;align-items:center;min-height:24px}
   .nav-links a:hover{color:var(--marfil)}
 
   /* ---------- Hero ---------- */
@@ -362,7 +364,7 @@
     font-size:.75rem;font-weight:700;font-family:var(--sans);letter-spacing:.2em;
     text-transform:uppercase;color:var(--gris-claro);line-height:1.4;
   }
-  .footer-col a{color:var(--niebla);text-decoration:none;font-size:.9375rem;transition:color .2s ease}
+  .footer-col a{display:flex;align-items:center;min-height:24px;color:var(--niebla);text-decoration:none;font-size:.9375rem;transition:color .2s ease}
   .footer-col a:hover{color:var(--marfil)}
   .footer-tag{font-size:.9375rem;line-height:1.5;color:var(--niebla);max-width:280px}
   .footer-bar{
@@ -370,7 +372,7 @@
     margin-top:clamp(40px,5vw,56px);padding-top:24px;border-top:1px solid var(--borde-oscuro);
   }
   .footer-bar p{font-size:.875rem;color:var(--gris-claro)}
-  .footer-bar a{font-size:.875rem;color:var(--niebla);text-decoration:none}
+  .footer-bar a{display:inline-flex;align-items:center;min-height:24px;font-size:.875rem;color:var(--niebla);text-decoration:none}
   .footer-bar a:hover{color:var(--marfil)}
 
   /* ============================================================
@@ -484,10 +486,13 @@
         if (window.fbq) fbq('track', 'InitiateCheckout', { currency: 'MXN', value: 249 });
       });
     });
+    // Clic hacia el checklist: interés, no conversión (sin Lead de Meta). El Lead
+    // se cuenta en checklist.html cuando MailerLite confirma la suscripción.
     document.querySelectorAll('a[href*="/checklist"]').forEach(function (el) {
       el.addEventListener('click', function () {
-        if (window.gtag) gtag('event', 'generate_lead', { item_name: 'Checklist ATS' });
-        if (window.fbq) fbq('track', 'Lead', { content_name: 'Checklist ATS' });
+        if (window.gtag) gtag('event', 'select_content', {
+          content_type: 'cta_checklist', item_id: el.getAttribute('href')
+        });
       });
     });
     // Cupón BUTLER100: evento propio para segmentar a quien lo canjea (primer mes $149,
@@ -748,7 +753,7 @@
   <!-- ============================================================
        PRECIO
        ============================================================ -->
-  <section class="sec sec--marfil" aria-labelledby="h2-precio">
+  <section class="sec sec--marfil" id="precio" aria-labelledby="h2-precio">
     <div class="precio-wrap">
       <div class="bloque-centro" data-rv>
         <p class="eyebrow eyebrow--centro">Membresía</p>
