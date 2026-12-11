@@ -6,7 +6,7 @@
 <title>Servicio de búsqueda de empleo en México | JobButler</title>
 <meta name="description" content="Servicio de búsqueda de empleo en México: cada semana, hasta 15 vacantes para tu perfil, CV optimizado para ATS y mensajes listos. $249 MXN al mes.">
 <meta property="og:title" content="JobButler — Tu mayordomo de búsqueda de empleo">
-<meta property="og:description" content="Cada semana: vacantes para tu perfil, CV optimizado y mensajes listos. Primera charola en 48 horas.">
+<meta property="og:description" content="Cada semana: vacantes para tu perfil, CV optimizado y mensajes listos. Primera charola en máximo 3 días hábiles.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jobbutler.com.mx/">
 <meta property="og:site_name" content="JobButler">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="JobButler — tu mayordomo de búsqueda de empleo. jobbutler.com.mx · $249 MXN al mes.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JobButler — Tu mayordomo de búsqueda de empleo">
-<meta name="twitter:description" content="Cada semana: vacantes para tu perfil, CV optimizado y mensajes listos. Primera charola en 48 horas.">
+<meta name="twitter:description" content="Cada semana: vacantes para tu perfil, CV optimizado y mensajes listos. Primera charola en máximo 3 días hábiles.">
 <meta name="twitter:image" content="https://jobbutler.com.mx/og-image.png">
 <link rel="canonical" href="https://jobbutler.com.mx/">
 <meta name="theme-color" content="#16233B">
@@ -380,8 +380,13 @@
   .incluye{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
   .incluye li{font-size:var(--t-body);line-height:var(--lh-body);color:var(--tinta-texto)}
   .fine{font-size:var(--t-small);line-height:1.5;color:var(--texto-suave);margin-top:16px}
-  /* El cupón es información, no un control: ya viaja prellenado en el enlace de Stripe. */
-  .cupon{font-weight:700;letter-spacing:.08em;color:var(--tinta-texto)}
+  /* Grupo fundador: información, no un control. El código FUNDADOR viaja prellenado en el enlace de Stripe. */
+  .fundador{display:flex;flex-direction:column;gap:var(--e-3);margin-bottom:var(--e-8);padding:var(--e-5) var(--e-6);background:var(--lino);border:1px solid var(--borde-oro);border-radius:var(--r-md)}
+  .fundador-titulo{font-family:var(--serif);font-size:var(--t-h3);font-weight:400;line-height:1.3;color:var(--tinta-texto)}
+  .fundador p{font-size:var(--t-small);line-height:1.5;color:var(--texto-suave)}
+  .fundador .fundador-precio{font-size:var(--t-body);font-weight:700;color:var(--tinta-texto)}
+  .fundador b{color:var(--tinta-texto)}
+  .fundador .fundador-pido{padding-top:var(--e-3);border-top:1px solid var(--borde-claro)}
 
   /* ---------- FAQ ---------- */
   .faq-wrap{max-width:800px;margin:0 auto;padding:0 24px}
@@ -546,18 +551,19 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿JobButler es una bolsa de trabajo?","acceptedAnswer":{"@type":"Answer","text":"No. Las bolsas de trabajo te dan un buscador y el trabajo lo haces tú. JobButler es un servicio hecho-por-ti: buscamos y filtramos las vacantes contra tu perfil, ajustamos tu CV para las mejores y redactamos tus mensajes de contacto. Tú decides a cuáles postularte."}},
 {"@type":"Question","name":"¿Cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"$249 MXN al mes. Incluye tu charola de cada semana, tu portal con el historial de tu búsqueda y soporte directo por WhatsApp. Sin plazo forzoso."}},
-{"@type":"Question","name":"¿Cuántas vacantes recibo?","acceptedAnswer":{"@type":"Answer","text":"Hasta 15 vacantes a la semana, filtradas por tu sueldo, tu ciudad y tu modalidad. El número cambia según lo que se publique esa semana, porque solo entran las que encajan con tu perfil."}},
-{"@type":"Question","name":"¿Qué recibo exactamente cada semana?","acceptedAnswer":{"@type":"Answer","text":"Tu charola semanal: vacantes reales ordenadas por compatibilidad con tu perfil y filtradas por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos."}},
+{"@type":"Question","name":"¿Cuántas vacantes recibo?","acceptedAnswer":{"@type":"Answer","text":"Hasta 15 vacantes a la semana, filtradas por tu ciudad, tu modalidad y tu sueldo cuando la vacante lo publica. El número cambia según lo que se publique esa semana, porque solo entran las que encajan con tu perfil."}},
+{"@type":"Question","name":"¿Qué recibo exactamente cada semana?","acceptedAnswer":{"@type":"Answer","text":"Tu charola semanal: vacantes reales ordenadas por compatibilidad con tu perfil y filtradas por tu ciudad, tu modalidad y tu salario mínimo cuando la vacante lo publica, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos."}},
 {"@type":"Question","name":"¿Inventan datos en mi CV?","acceptedAnswer":{"@type":"Answer","text":"Jamás. Es nuestra regla más estricta: optimizamos formato, palabras clave y orden para que tu CV pase los filtros ATS, pero cada dato sale de tu experiencia real. Nada inventado, nada exagerado."}},
 {"@type":"Question","name":"¿Ustedes postulan por mí?","acceptedAnswer":{"@type":"Answer","text":"No. Tú eliges a qué vacantes postularte y tú envías cada postulación, con el CV y el mensaje que te dejamos preparados. Así cada envío sale con tu nombre y con tu decisión."}},
 {"@type":"Question","name":"¿Garantizan que consiga empleo?","acceptedAnswer":{"@type":"Answer","text":"No. La decisión de contratar es de cada empresa y nadie puede prometerla con honestidad. Lo que sí hacemos cada semana es poner frente a ti vacantes reales que encajan con tu perfil, con tu CV ajustado y el mensaje ya escrito, para que postularte te cueste minutos y no noches."}},
+{"@type":"Question","name":"¿Y si la primera charola no me sirve?","acceptedAnswer":{"@type":"Answer","text":"Me escribes por WhatsApp en los 7 días siguientes y te devuelvo los $149 y cancelo tu suscripción. Sin formularios."}},
 {"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"Con tarjeta, en la página de pago de Stripe. El cargo es mensual y Stripe te manda el recibo a tu correo."}},
 {"@type":"Question","name":"¿Puedo preguntar algo antes de suscribirme?","acceptedAnswer":{"@type":"Answer","text":"Sí. Escríbenos por WhatsApp y te responde la persona que prepara las charolas. Si tu caso no encaja con lo que hacemos, te lo decimos antes de que pagues."}},
-{"@type":"Question","name":"¿Qué pasa justo después de pagar?","acceptedAnswer":{"@type":"Answer","text":"Llenas un formulario de perfil (unos minutos): puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera charola, que llega en máximo 48 horas."}},
+{"@type":"Question","name":"¿Qué pasa justo después de pagar?","acceptedAnswer":{"@type":"Answer","text":"Llenas un formulario de perfil (unos minutos): puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera charola, que llega en máximo 3 días hábiles."}},
 {"@type":"Question","name":"¿Cómo me entregan todo?","acceptedAnswer":{"@type":"Answer","text":"En tu portal personal, con el historial completo de tu búsqueda, y con soporte directo por WhatsApp para ajustar filtros o resolver dudas en el camino."}},
 {"@type":"Question","name":"¿Y si consigo empleo o ya no lo necesito?","acceptedAnswer":{"@type":"Answer","text":"Cancelas cuando quieras, sin plazos forzosos ni penalizaciones: basta un mensaje y no se te vuelve a cobrar. Que canceles porque ya firmaste es el mejor final posible del servicio."}},
-{"@type":"Question","name":"¿Sirve para mi ciudad o mi industria?","acceptedAnswer":{"@type":"Answer","text":"Trabajamos con profesionistas en todo México y filtramos por tu ciudad (o remoto), salario y tipo de rol. Si tu área es muy de nicho, escríbenos antes de unirte y te decimos con honestidad si podemos servirte bien."}},
-{"@type":"Question","name":"¿Quién ve mis datos y mi CV?","acceptedAnswer":{"@type":"Answer","text":"Solo quien prepara tu charola semanal. Tu perfil se usa únicamente para buscar y ordenar vacantes para ti; nunca lo compartimos ni lo vendemos. Los detalles están en nuestro aviso de privacidad."}}
+{"@type":"Question","name":"¿Sirve para mi ciudad o mi industria?","acceptedAnswer":{"@type":"Answer","text":"Trabajamos con profesionistas en todo México y filtramos por tu ciudad (o remoto), tipo de rol y sueldo cuando la vacante lo publica. Si tu área es muy de nicho, escríbenos antes de unirte y te decimos con honestidad si podemos servirte bien."}},
+{"@type":"Question","name":"¿Qué hacen con mi CV?","acceptedAnswer":{"@type":"Answer","text":"Lo usamos solo para preparar tu charola, y lo revisamos con herramientas de IA. No lo vendemos ni lo usamos para nada más. Si nos lo mandas y no contratas, lo borramos a los 30 días. El analizador de CV gratis no lo sube a ningún servidor: tu CV no sale de tu navegador. Los detalles están en nuestro aviso de privacidad."}}
 ]}
 </script>
 
@@ -676,7 +682,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-txt"><span class="nw">Servicio de búsqueda de empleo ·</span> <span class="nw">$249 MXN al mes</span></span></p>
         <h1>Cada semana, tu búsqueda de empleo <span class="oro">ya hecha.</span></h1>
-        <p class="lead">Vacantes reales filtradas por tu sueldo, tu ciudad y tu modalidad, tu CV ajustado para las mejores y el mensaje al reclutador ya escrito. Lo prepara una persona, con ayuda de IA. Tú eliges a cuáles postularte.</p>
+        <p class="lead">Vacantes reales filtradas por tu ciudad, tu modalidad y tu sueldo cuando la vacante lo publica, tu CV ajustado para las mejores y el mensaje al reclutador ya escrito. Lo prepara una persona, con ayuda de IA. Tú eliges a cuáles postularte.</p>
         <div class="hero-acciones">
           <a class="btn btn--oro" href="#precio">Quiero mi primera charola</a>
         </div>
@@ -788,7 +794,7 @@
               <th scope="row" role="rowheader">¿Quién busca las vacantes?</th>
               <td role="cell"><span class="cmp-etq" aria-hidden="true">Bolsa de trabajo</span>Tú, en su buscador.</td>
               <td role="cell"><span class="cmp-etq" aria-hidden="true">Coach</span>Tú. Te orienta sobre dónde buscar.</td>
-              <td role="cell" class="cmp-jb"><span class="cmp-etq" aria-hidden="true">JobButler</span>Nosotros: hasta 15 por semana, filtradas por tu sueldo, tu ciudad y tu modalidad.</td>
+              <td role="cell" class="cmp-jb"><span class="cmp-etq" aria-hidden="true">JobButler</span>Nosotros: hasta 15 por semana, filtradas por tu ciudad, tu modalidad y tu sueldo cuando la vacante lo publica.</td>
             </tr>
             <tr role="row">
               <th scope="row" role="rowheader">¿Quién ajusta tu CV?</th>
@@ -862,7 +868,7 @@
         <li class="paso">
           <span class="num" aria-hidden="true">2</span>
           <h3 class="titulo">Recibe tu primera charola</h3>
-          <p>En máximo 48 horas tienes tu primera entrega: vacantes reales, ordenadas y filtradas para ti.</p>
+          <p>En máximo 3 días hábiles tienes tu primera entrega: vacantes reales, ordenadas y filtradas para ti.</p>
         </li>
         <li class="paso">
           <span class="num" aria-hidden="true">3</span>
@@ -926,8 +932,20 @@
             <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Soporte directo por WhatsApp</li>
             <li><span class="tick" aria-hidden="true">✓</span>&nbsp; Sin plazos forzosos: cancela cuando quieras</li>
           </ul>
-          <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02?prefilled_promo_code=BUTLER100">Empieza hoy — $249 MXN/mes</a>
-          <p class="fine">El cupón <span class="cupon">BUTLER100</span> ya va aplicado al pagar: tu primer mes cuesta $149 en vez de $249.</p>
+          <!-- LUGARES DEL GRUPO FUNDADOR: el número dentro de #lugares-fundador es la ÚNICA
+               fuente. Edítalo a mano (entero de 0 a 5) cada vez que alguien entre o salga, y
+               que siempre sea real. Si llega a 0, el código FUNDADOR ya no tiene usos en Stripe:
+               cambia el bloque antes de seguir enlazándolo (ver docs/BRAND.md §1). Al cerrar el
+               grupo también dependen del $149: el texto del botón de abajo y la FAQ «¿Y si la
+               primera charola no me sirve?» (visible y JSON-LD). -->
+          <div class="fundador" role="group" aria-labelledby="h3-fundador">
+            <h3 class="fundador-titulo" id="h3-fundador">Grupo fundador · quedan <span id="lugares-fundador">5</span> de 5 lugares</h3>
+            <p class="fundador-precio">$149 al mes mientras sigas (precio normal $249). Cancelas cuando quieras.</p>
+            <p><b>Garantía de la primera charola:</b> si tu primera charola no te sirve, me lo dices por WhatsApp en los 7 días siguientes y te devuelvo los $149 y cancelo tu suscripción. Te quedas la charola.</p>
+            <p>Tu primera charola llega en máximo 3 días hábiles después de llenar el formulario.</p>
+            <p class="fundador-pido">Lo que te pido a cambio: una llamada de 15 minutos en tu tercera semana. Si te sirvió, un testimonio con tu nombre. Si no, me dices qué falló.</p>
+          </div>
+          <a class="btn btn--oro" href="https://buy.stripe.com/fZueVd2ON8xT68re0ccwg02?prefilled_promo_code=FUNDADOR">Empieza hoy — $149 MXN/mes</a>
           <p class="fine"><a class="link-sutil" href="https://wa.me/528120788939?text=Hola%2C%20tengo%20una%20duda%20sobre%20JobButler%20antes%20de%20suscribirme" target="_blank" rel="noopener noreferrer" data-wa="precio">¿Dudas? Escríbenos por WhatsApp</a> o a <a class="link-sutil" href="mailto:hola@jobbutler.com.mx">hola@jobbutler.com.mx</a>.</p>
         </div>
       </div>
@@ -956,11 +974,11 @@
           </details>
           <details class="faq-item">
             <summary><span>¿Cuántas vacantes recibo?</span><span class="fx" aria-hidden="true">+</span></summary>
-            <p>Hasta 15 vacantes a la semana, filtradas por tu sueldo, tu ciudad y tu modalidad. El número cambia según lo que se publique esa semana, porque solo entran las que encajan con tu perfil.</p>
+            <p>Hasta 15 vacantes a la semana, filtradas por tu ciudad, tu modalidad y tu sueldo cuando la vacante lo publica. El número cambia según lo que se publique esa semana, porque solo entran las que encajan con tu perfil.</p>
           </details>
           <details class="faq-item">
             <summary><span>¿Qué recibo exactamente cada semana?</span><span class="fx" aria-hidden="true">+</span></summary>
-            <p>Tu charola semanal: vacantes reales ordenadas por compatibilidad con tu perfil y filtradas por tu salario mínimo, ciudad y modalidad, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos.</p>
+            <p>Tu charola semanal: vacantes reales ordenadas por compatibilidad con tu perfil y filtradas por tu ciudad, tu modalidad y tu salario mínimo cuando la vacante lo publica, tu CV optimizado para las mejores vacantes y los mensajes listos para contactar reclutadores o pedir referidos.</p>
           </details>
           <details class="faq-item">
             <summary><span>¿Inventan datos en mi CV?</span><span class="fx" aria-hidden="true">+</span></summary>
@@ -975,6 +993,10 @@
             <p>No. La decisión de contratar es de cada empresa y nadie puede prometerla con honestidad. Lo que sí hacemos cada semana es poner frente a ti vacantes reales que encajan con tu perfil, con tu CV ajustado y el mensaje ya escrito, para que postularte te cueste minutos y no noches.</p>
           </details>
           <details class="faq-item">
+            <summary><span>¿Y si la primera charola no me sirve?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Me escribes por WhatsApp en los 7 días siguientes y te devuelvo los $149 y cancelo tu suscripción. Sin formularios.</p>
+          </details>
+          <details class="faq-item">
             <summary><span>¿Cómo pago?</span><span class="fx" aria-hidden="true">+</span></summary>
             <p>Con tarjeta, en la página de pago de Stripe. El cargo es mensual y Stripe te manda el recibo a tu correo.</p>
           </details>
@@ -984,7 +1006,7 @@
           </details>
           <details class="faq-item">
             <summary><span>¿Qué pasa justo después de pagar?</span><span class="fx" aria-hidden="true">+</span></summary>
-            <p>Llenas un formulario de perfil (unos minutos): puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera charola, que llega en máximo 48 horas.</p>
+            <p>Llenas un formulario de perfil (unos minutos): puesto que buscas, ciudad, salario mínimo, modalidad y tu CV actual. Con eso preparamos tu primera charola, que llega en máximo 3 días hábiles.</p>
           </details>
           <details class="faq-item">
             <summary><span>¿Cómo me entregan todo?</span><span class="fx" aria-hidden="true">+</span></summary>
@@ -996,11 +1018,11 @@
           </details>
           <details class="faq-item">
             <summary><span>¿Sirve para mi ciudad o mi industria?</span><span class="fx" aria-hidden="true">+</span></summary>
-            <p>Trabajamos con profesionistas en todo México y filtramos por tu ciudad (o remoto), salario y tipo de rol. Si tu área es muy de nicho, escríbenos antes de unirte y te decimos con honestidad si podemos servirte bien.</p>
+            <p>Trabajamos con profesionistas en todo México y filtramos por tu ciudad (o remoto), tipo de rol y sueldo cuando la vacante lo publica. Si tu área es muy de nicho, escríbenos antes de unirte y te decimos con honestidad si podemos servirte bien.</p>
           </details>
           <details class="faq-item">
-            <summary><span>¿Quién ve mis datos y mi CV?</span><span class="fx" aria-hidden="true">+</span></summary>
-            <p>Solo quien prepara tu charola semanal. Tu perfil se usa únicamente para buscar y ordenar vacantes para ti; nunca lo compartimos ni lo vendemos. Los detalles están en nuestro <a class="link-sutil" href="/privacidad">aviso de privacidad</a>.</p>
+            <summary><span>¿Qué hacen con mi CV?</span><span class="fx" aria-hidden="true">+</span></summary>
+            <p>Lo usamos solo para preparar tu charola, y lo revisamos con herramientas de IA. No lo vendemos ni lo usamos para nada más. Si nos lo mandas y no contratas, lo borramos a los 30 días. El <a class="link-sutil" href="/checklist">analizador de CV gratis</a> no lo sube a ningún servidor: tu CV no sale de tu navegador. Los detalles están en nuestro <a class="link-sutil" href="/privacidad">aviso de privacidad</a>.</p>
           </details>
         </div>
       </div>
@@ -1013,7 +1035,7 @@
   <section class="cierre" aria-labelledby="h2-cierre">
     <div class="cierre-inner" data-rv>
       <p class="eyebrow eyebrow--centro">Tu siguiente semana</p>
-      <h2 id="h2-cierre">Tu primera charola puede estar servida en 48 horas.</h2>
+      <h2 id="h2-cierre">Tu primera charola, servida en máximo 3 días hábiles.</h2>
       <p>Únete hoy, cuéntanos qué buscas y deja el trabajo pesado en nuestras manos.</p>
       <div class="cierre-acciones">
         <a class="btn btn--oro" href="#precio">Quiero mi primera charola</a>

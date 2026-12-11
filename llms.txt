@@ -4,7 +4,7 @@
 
 - Lo prepara una persona, Ricardo Mendoza (Guadalajara), con ayuda de IA.
 - No es una bolsa de trabajo ni un coach: el cliente recibe el trabajo hecho y decide a qué vacantes postularse. JobButler no postula por el cliente.
-- Las vacantes se filtran por salario mínimo, ciudad y modalidad (remoto, híbrido o presencial) y se ordenan por compatibilidad del 1 al 10.
+- Las vacantes se filtran por ciudad y modalidad (remoto, híbrido o presencial), y por salario mínimo cuando la vacante lo publica; se ordenan por compatibilidad del 1 al 10.
 - El CV se optimiza para filtros ATS con la experiencia real del cliente: no se inventan datos.
 - Cadencia: una entrega por semana, sin día fijo. Se ve en un portal personal con el historial de entregas, con soporte por WhatsApp.
 - Precio: $249 MXN al mes, cobro mensual con tarjeta vía Stripe. Sin plazo forzoso; se cancela cuando se quiera.
