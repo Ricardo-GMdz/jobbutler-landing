@@ -43,6 +43,34 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
+/* Respaldo del texto mientras llega Alegreya Sans. La letra del equipo es más ancha, así que el
+   texto se acomodaba en otros renglones y la página saltaba al cambiar de fuente. size-adjust
+   la deja del mismo ancho. Sale de medir el texto de los siete artículos en las dos letras:
+   84.79 % contra Arial y 81.63 % las negritas contra Arial Bold. Las medidas de altura son las
+   de Alegreya Sans (0.9 y 0.3) entre ese ajuste. Lo vigila auditoria/estabilidad.spec.js.
+   El unicode-range es el mismo de arriba: la flecha → y lo demás que Alegreya Sans no trae
+   siguen saliendo con la letra del equipo. */
+@font-face{
+  font-family:"Alegreya Sans respaldo";
+  font-weight:400;
+  src:local("Arial"),local("Liberation Sans"),local("Roboto"),local("Roboto-Regular");
+  size-adjust:84.79%;
+  ascent-override:106.14%;
+  descent-override:35.38%;
+  line-gap-override:0%;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Alegreya Sans respaldo";
+  font-weight:700;
+  src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");
+  size-adjust:81.63%;
+  ascent-override:110.25%;
+  descent-override:36.75%;
+  line-gap-override:0%;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 :root{
   /* ---------- Paleta de marca ----------
      Contraste WCAG medido (tests/test_landing_marca.py lo recalcula). */
@@ -79,7 +107,7 @@
 
   /* ---------- Tipografía ---------- */
   --serif:"Marcellus",Georgia,"Times New Roman",serif;
-  --sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:"Alegreya Sans","Alegreya Sans respaldo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --t-display:clamp(2.5rem,6vw,4rem);     /* H1 */
   --t-h2:clamp(1.75rem,4vw,2.5rem);       /* H2, todos iguales */
   --t-h3:1.375rem;                        /* títulos de tarjeta */

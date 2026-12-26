@@ -79,6 +79,12 @@
 #descarga#descarga .ml-form-successContent h4{font-family:var(--serif)!important;color:var(--marfil)!important;font-size:1.35rem!important;text-align:center!important}
 #descarga#descarga .ml-form-successContent p{font-family:var(--sans)!important;color:var(--niebla)!important;font-size:1rem!important;line-height:1.5!important;text-align:center!important}
 #descarga#descarga .ml-form-successContent p a{color:var(--oro-palido)!important}
+
+/* Explicación: la tipografía es la de los artículos (blog.css) y el ejemplo usa las
+   mismas clases .ats-* que el resultado real. */
+#que-revisa h3{font-size:1.15rem;margin:24px 0 6px}
+#ejemplo{border:1px solid var(--borde-claro);border-radius:var(--r-md);padding:20px;margin:0 0 18px}
+#ejemplo .ats-item:last-child{border-bottom:0;padding-bottom:0}
 </style>
 <noscript><style>#ats-drop,#analizador details{display:none}</style></noscript>
 <!-- ============ Analytics JobButler ============ -->
@@ -194,6 +200,8 @@
     <p>o arrástralo y suéltalo aquí</p>
   </div>
   <p class="ats-privacy"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tu CV se analiza en tu navegador y nunca se sube a ningún servidor.</p>
+  <!-- En su propio renglón: dentro de la entrada brincaba de línea al llegar la fuente. -->
+  <p><a href="#que-revisa">Mira qué revisa en cada punto</a></p>
   <noscript><p>Activa JavaScript para usar el analizador. El checklist en PDF está más abajo.</p></noscript>
   <details>
     <summary>¿Quieres medir la coincidencia con una vacante? (opcional)</summary>
@@ -217,6 +225,50 @@
     <p class="nota">Sin spam. Cancela cuando quieras.</p>
   </div>
 </section>
+<!-- Los 12 puntos y el ejemplo se comparan con ats/rules.js en auditoria/satelites.spec.js. -->
+<article class="wrap" id="que-revisa" aria-labelledby="h2-revisa">
+  <h2 id="h2-revisa">Qué revisa el analizador</h2>
+  <p>Lee el texto de tu PDF y contesta <strong>Cumple</strong>, <strong>Corrige</strong> o <strong>Revisa tú</strong> en cada uno de los 12 puntos. Acepta archivos de hasta 10 MB, sin contraseña. Esto es lo que mira:</p>
+  <ol id="puntos">
+    <li><strong>Una sola columna.</strong> Si hay dos bandas de texto paralelas, como en las plantillas a dos columnas.</li>
+    <li><strong>Encabezados de sección estándar.</strong> Si aparecen al menos dos de estos tres: Experiencia, Educación y Habilidades (o variantes como Formación y Competencias).</li>
+    <li><strong>Palabras clave literales del anuncio.</strong> Con la vacante pegada, toma hasta 15 de sus términos más repetidos y busca cuáles faltan en tu CV.</li>
+    <li><strong>Sin imágenes ni gráficas.</strong> Si hay fotos, logos o íconos guardados como imagen.</li>
+    <li><strong>Contacto en el cuerpo del CV.</strong> Si encuentra un correo y un teléfono escritos como texto.</li>
+    <li><strong>PDF con texto seleccionable.</strong> Si el archivo tiene texto o es una foto o un escaneo.</li>
+    <li><strong>Tipografía estándar.</strong> Si usas Arial, Calibri, Times u otra común, o una decorativa.</li>
+    <li><strong>Fechas en formato consistente.</strong> Si mezclas formatos, por ejemplo 03/2021 y marzo 2021.</li>
+    <li><strong>Nombre de archivo claro.</strong> Si se parece a Nombre-Apellido-CV.pdf y no trae marcas como "final", "v2" o "(1)".</li>
+    <li><strong>Verbos de acción en cada logro.</strong> Si al menos la mitad de tus viñetas empieza con un verbo como Lideré, Reduje o Diseñé.</li>
+    <li><strong>Sin barras ni estrellas de nivel.</strong> Si calificas tus habilidades con hileras de símbolos, como estrellas o círculos.</li>
+    <li><strong>Título del puesto alineado a la vacante.</strong> Con la vacante pegada, si su primera línea coincide con el inicio de tu CV.</li>
+  </ol>
+
+  <h2>Un ejemplo</h2>
+  <p>Laura busca trabajo como analista de nómina. Sube su CV, que guardó como "CV final (2).pdf", y pega el anuncio. A Laura la inventamos; las respuestas son las que da la herramienta.</p>
+  <div id="ejemplo">
+    <div class="ats-score">
+      <div class="ats-pct display ats-warn">73%</div>
+      <p class="ats-caption">de cumplimiento ATS, basado en 11 de 12 puntos verificables</p>
+    </div>
+    <ul class="ats-list">
+      <li class="ats-item ats-falla"><strong><span class="ats-estado">Corrige</span>3. Palabras clave literales del anuncio</strong><span class="ats-detalle">Tu CV solo cubre 36% de 14 palabras clave de la vacante. Faltan: nomina, liquidaciones, finiquitos, quincenal, infonavit, timbrado, recibos, imss. Consejo: Usa los mismos términos de la vacante, no sinónimos.</span></li>
+      <li class="ats-item ats-falla"><strong><span class="ats-estado">Corrige</span>8. Fechas en formato consistente</strong><span class="ats-detalle">Mezclas formatos de fecha (mm/aaaa y mes y año). Usa uno solo, ej. mm/aaaa. Consejo: Un solo formato (mm/aaaa) en toda la experiencia.</span></li>
+      <li class="ats-item ats-falla"><strong><span class="ats-estado">Corrige</span>9. Nombre de archivo claro</strong><span class="ats-detalle">"CV final (2).pdf" incluye marcas como "final", "v2" o "(1)". Renómbralo a "Nombre-Apellido-CV.pdf". Consejo: Usa "Nombre-Apellido-CV.pdf".</span></li>
+      <li class="ats-item ats-manual"><strong><span class="ats-estado">Revisa tú</span>10. Verbos de acción en cada logro</strong><span class="ats-detalle">Solo 25% de tus viñetas inician con verbo de acción. Súbelo a la mayoría.</span></li>
+    </ul>
+  </div>
+  <p>Los otros ocho puntos salen en Cumple. Con esto, Laura renombra el archivo, deja todas las fechas en mm/aaaa y cambia "sueldos" por "nómina" y "Seguro Social" por "IMSS", como dice el anuncio. "Finiquitos" y "timbrado" los agrega solo si ya los ha hecho: en un CV no se inventa nada.</p>
+  <p>Para corregir el formato y las palabras clave del tuyo, sigue la guía <a href="/blog/como-optimizar-cv-ats">cómo optimizar tu CV para los filtros ATS</a>.</p>
+
+  <h2>Dudas frecuentes</h2>
+  <h3>¿Qué pasa con mi CV cuando lo subo?</h3>
+  <p>Tu navegador lo lee ahí mismo. Ni el archivo ni la vacante que pegues salen de tu equipo, y no los guardamos. Con Google Analytics y Meta medimos que usaste el analizador y dos números: el porcentaje y cuántos puntos se pudieron verificar.</p>
+  <h3>¿Por qué unos puntos dicen "Revisa tú"?</h3>
+  <p>Son los que la herramienta no puede decidir sola. Si no pegas la vacante, siempre salen así las palabras clave y el título del puesto. También pasa cuando tu CV trae pocas fechas o pocas viñetas, cuando usa una tipografía que no reconoce o cuando un punto te quedó a medias. No bajan tu porcentaje, que se calcula con los que salen en Cumple o Corrige.</p>
+  <h3>Si saco 100%, ¿ya paso cualquier filtro?</h3>
+  <p>No. Quiere decir que cumples los puntos que se pudieron verificar, y eso ayuda a que un sistema lea bien tu CV. Cada empresa configura el suyo a su manera y al final decide una persona. El recorrido completo está en <a href="/blog/filtrado-de-curriculums">qué pasa con tu CV después de aplicar</a>.</p>
+</article>
 </main>
 <footer class="blogfoot"><div class="wrap"><a class="brand" href="/"><svg width="26" height="16" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17 12 L3 4c-1.2-.7-3 .1-3 1.6v12.8c0 1.5 1.8 2.3 3 1.6l14-8z"/><path d="M23 12l14-8c1.2-.7 3 .1 3 1.6v12.8c0 1.5-1.8 2.3-3 1.6l-14-8z"/><rect x="16" y="8" width="8" height="8" rx="2"/></svg><span>JobButler</span></a><p>Tu mayordomo de búsqueda de empleo · <a href="/">jobbutler.com.mx</a> · <a href="/privacidad">Aviso de privacidad</a></p></div></footer>
 </body>
